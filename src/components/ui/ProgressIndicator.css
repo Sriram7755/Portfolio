@@ -1,0 +1,74 @@
+/* Progress Indicator HUD Styling */
+.progress-hud-container {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.hud-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  box-shadow: var(--shadow-sm);
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+.hud-tracks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-step-pill {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.3);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.hud-step-pill:hover {
+  background: rgba(6, 182, 212, 0.6);
+  transform: scaleY(1.5);
+}
+
+.hud-step-pill.active {
+  width: 28px;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+}
+
+@media (max-width: 768px) {
+  .progress-hud-container {
+    bottom: 16px;
+    right: 16px;
+  }
+  .hud-label {
+    font-size: 0.68rem;
+    padding: 4px 10px;
+  }
+}

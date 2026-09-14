@@ -1,35 +1,86 @@
-import React from 'react'
-import './Footer.css'
-import footer_logo from '../../assets/footer_logo.svg'
-import user_icon from '../../assets/user_icon.svg'
+import React from 'react';
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowUp } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
+import { personalDetails } from '../../data/portfolioData';
+import './Footer.css';
 
 const Footer = () => {
-return (
-    <div className="footer">
-        <div className="footer-top">
-            <div className="footer-top-left">
-                {/* <img src={footer_logo} alt="" /> */}
-                <p>I am Tech Enthusiast from, Sri Eshwar college of Engineering</p>
-            </div>
-            {/* <div className="footer-top-right">
-                <div className="footer-email-input">
-                    <img src={user_icon} alt="" />
-                    <input type="email" placeholder='Enter your Email' />
-                </div>
-                <div className="footer-subscribe">Subscribe</div>
-            </div> */}
-        </div>
-        <hr />
-        <div className="footer-bottom">
-            <p className='footer-bottom-left'>©2025 SRIRAM S. All rights reserved.</p>
-            <div className="footer-bottom-right">
-                <p>Term of Services</p>
-                <p>Privacy Policy</p>
-                <p>Connect with me</p>
-            </div>
-        </div>
-    </div>
-)
-}
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-export default Footer
+  return (
+    <footer className="footer">
+      <div className="footer-container">
+        <div className="footer-top">
+          {/* Left Brand */}
+          <div className="footer-brand">
+            <a href="#home" className="footer-logo">
+              <span className="logo-icon">&lt;/&gt;</span>
+              <span>SRIRAM S</span>
+            </a>
+            <p className="footer-tagline">
+              Software Engineer | AI/ML Engineer | AWS Specialist
+            </p>
+          </div>
+
+          {/* Center Navigation Links */}
+          <div className="footer-nav">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#profiles">Profiles</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+          </div>
+
+          {/* Right Socials & Back to Top */}
+          <div className="footer-socials">
+            <a
+              href={personalDetails.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub"
+            >
+              <FaGithub />
+            </a>
+            <a
+              href={personalDetails.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LinkedIn"
+            >
+              <FaLinkedin />
+            </a>
+            <a
+              href={personalDetails.socials.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LeetCode"
+            >
+              <SiLeetcode />
+            </a>
+            <a
+              href={`mailto:${personalDetails.contact.email}`}
+              title="Email"
+            >
+              <FaEnvelope />
+            </a>
+            <button onClick={scrollToTop} className="btn-back-top" title="Back to Top">
+              <FaArrowUp />
+            </button>
+          </div>
+        </div>
+
+        {/* Footer Bottom */}
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Sriram S. All rights reserved.</p>
+          <p className="footer-credit">Built with React, Vite & Framer Motion</p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

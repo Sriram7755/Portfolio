@@ -1,0 +1,24 @@
+/* Fixed Full-screen 3D WebGL Background Canvas */
+.three-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.three-canvas-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Ensure content overlay permits full 3D canvas visibility */
+.content-overlay {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}

@@ -1,192 +1,194 @@
-.about{
-    display:flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 80px;
-    margin: 80px 170px;
+/* About Section Styling */
+.about-section {
+  position: relative;
 }
 
-.about img{
-    width: 60%;
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 36px;
+  align-items: start;
 }
 
-.about-title{
-    position: relative;
-}
-.about-left{
-    width:90%;
-}
-
-.about-title h1{
-    padding: 0px 30px;
-    font-size: 80px;
-    font-weight: 600;
+.about-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.about-title img{
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    z-index: -1;
+.about-image-card {
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  text-align: center;
 }
 
-.about-section{
-    display: flex;
-    gap: 10px;
+.about-profile-img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+  filter: grayscale(15%) contrast(105%);
+  transition: var(--transition-smooth);
 }
 
-.about-right{
-    display:flex;
-    flex-direction: column;
-    gap: 80px;
-    
+.about-image-card:hover .about-profile-img {
+  filter: grayscale(0%) contrast(100%);
+  transform: scale(1.02);
 }
 
-.about-para{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    font-size: 24px;
-    font-weight: 500;
+.about-badge-overlay {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.about-skills{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-
+.degree-tag,
+.cgpa-tag {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(7, 9, 14, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
 }
 
-.about-skill{
-    display: flex;
-    gap: 50px;
-    align-items: center;
-    transition: 0.3s;
-
+.cgpa-tag {
+  color: var(--accent-emerald);
 }
 
-.about-skill p{
-    min-width: 150px;
-    font-size: 24px;
-    font-weight:500;
+/* Education Card */
+.education-card {
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
 }
 
-.about-skill hr{
-
-    outline: none;
-    border: none;
-    width: 50%;
-    height: 8px;
-    border-radius: 50px;
-    background: linear-gradient(264deg,#DF8908 -5.09%,#B415FF 106.28%);
+.edu-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: var(--accent-indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
 }
 
-.about-achievements{
-    display: flex;
-    width: 100%;
-    justify-content: space-around;
-    margin-bottom: 80px;
-
+.edu-details h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
 }
 
-.about-achivement{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    transition: 0.5s;
-
+.edu-degree {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 8px;
 }
 
-.about-achievement h1{
-    font-size: 60px;
-    font-weight: 700;
-    background: linear-gradient(270deg,#DF8908 50.41%, #B415FF 90.25%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    
+.edu-meta {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
-.about-achievement p{
-    font-size: 22px;
-    font-weight: 500;
-
+.edu-meta strong {
+  color: var(--accent-cyan);
 }
 
-.about-skill:hover{
-    transform: scale(1.05);
-    transition: 0.3s;
+/* Right Column Narrative */
+.about-narrative {
+  padding: 36px;
 }
 
-.about-achievement:hover{
-    transform: scale(1.12);
-    transition: 0.5s;
-    
+.narrative-heading {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  line-height: 1.3;
 }
 
-@media(max-width:768px)
-{
-    .about{
-        gap: 80px;
-        margin: 50px 70px;
-        align-items: start;
-    }
+.narrative-p {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
 
-    .about-title{
-        font-size: 50px;
-        padding: 0;
-    }
+.narrative-p strong {
+  color: var(--text-main);
+}
 
-    .about-title img{
-        width: 130px;
-        right: -20px;
-    }
+.about-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
 
-    .about-section{
-        flex-direction: column;
+.pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
 
-    }
+.pillar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
 
-    .about-left{
-        display: none;
-    }
+.pillar-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
 
-    .about-para{
-        font-size: 18px;
-        line-height: 32px;
-    }
+.pillar-item p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
 
-    .about-skill{
-        gap: 20px;
-        align-items: center;
-    }
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
-    .about-skill p{
-        font-size: 20px;
-    }
-
-    .about-skill hr{
-        height: 6px;
-    }
-
-    .about-achievements{
-        justify-content: space-between;
-    }
-
-    .about-achievement{
-        gap: 10px;
-    }
-
-    .about-achievement h1{
-        font-size: 34px;
-        font-weight: 700;
-    }
-
-    .about-achievement p{
-        text-align: center;
-        font-size: 16px;
-    }
-
+@media (max-width: 640px) {
+  .about-narrative {
+    padding: 24px;
+  }
+  .narrative-heading {
+    font-size: 1.25rem;
+  }
 }

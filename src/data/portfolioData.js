@@ -311,30 +311,35 @@ export const certificationsData = [
     issuer: "Oracle",
     year: "2026",
     badge: "Official Certification",
+    link: "https://drive.google.com/file/d/1jAWYyFN182RqqBjsj23O1mHKfcKlycGz/view?usp=drive_link",
   },
   {
     title: "AWS Cloud Practitioner",
     issuer: "Amazon Web Services",
     year: "2026",
     badge: "Official Certification",
+    link: "https://drive.google.com/file/d/1cHBzKEjAtCNDhxKXJeoq4AGMfdImS5Ri/view?usp=drive_link",
   },
   {
     title: "AWS AI Practitioner",
     issuer: "Amazon Web Services",
     year: "2026",
     badge: "Official Certification",
+    link: "https://drive.google.com/file/d/1GYaxNnGPoopNaNP3LOBGjmD3_pfpDhlW/view?usp=drive_link",
   },
   {
     title: "Certified Software Engineer",
     issuer: "HackerRank",
     year: "2026",
     badge: "Official Certification",
+    link: "https://drive.google.com/file/d/1JFjLKPEY1T9NVTXteG7PIXxA_2o6tHRc/view?usp=drive_link",
   },
   {
     title: "Certified Java with AI",
     issuer: "Udemy",
     year: "2026",
     badge: "Specialization",
+    link: "https://drive.google.com/file/d/1YlAow0ie4lfziKFT_SYDN087lNSQMnmR/view?usp=drive_link",
   },
   {
     title: "Certified Python Programming",
@@ -347,6 +352,7 @@ export const certificationsData = [
     issuer: "GeeksforGeeks",
     year: "2025",
     badge: "Specialization",
+    link: "https://drive.google.com/file/d/1_Ey2MXR-UTaX3Yp0PqDYB_6m4XHsaEKW/view?usp=drive_link",
   },
   {
     title: "CSS Certificate",

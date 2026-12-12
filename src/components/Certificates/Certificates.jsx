@@ -6,8 +6,12 @@ import { SectionHeader } from '../ui/MotionPrimitives';
 import './Certificates.css';
 
 const Certificates = () => {
-  const featuredCerts = certificationsData.filter((c) => !c.link);
-  const verifiedLinks = certificationsData.filter((c) => Boolean(c.link));
+  const featuredCerts = certificationsData.filter(
+    (c) => c.issuer !== 'Google Drive Verification'
+  );
+  const verifiedLinks = certificationsData.filter(
+    (c) => c.issuer === 'Google Drive Verification' && Boolean(c.link)
+  );
 
   return (
     <section id="certifications" className="certifications-section section-divider">
@@ -34,7 +38,23 @@ const Certificates = () => {
                   <span className="cert-year-text">{cert.year}</span>
                 </div>
                 <h3 className="cert-item-title">{cert.title}</h3>
-                {cert.badge && <span className="cert-badge-note">{cert.badge}</span>}
+                {(cert.badge || cert.link) && (
+                  <div className="cert-card-footer">
+                    {cert.badge && <span className="cert-badge-note">{cert.badge}</span>}
+                    {cert.link && (
+                      <a
+                        href={cert.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cert-verify-link"
+                        aria-label={`Verify ${cert.title}`}
+                      >
+                        <span>Verify</span>
+                        <FaArrowUp className="diagonal-arrow" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                )}
               </motion.article>
             ))}
           </div>

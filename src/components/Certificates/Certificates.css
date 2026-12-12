@@ -52,10 +52,35 @@
   line-height: 1.35;
 }
 
+.cert-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
 .cert-badge-note {
   font-size: 0.8rem;
   color: var(--text-secondary);
-  margin-top: auto;
+}
+
+.cert-verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.cert-verify-link:hover {
+  opacity: 0.82;
 }
 
 /* Directory List */

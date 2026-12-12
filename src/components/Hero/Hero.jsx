@@ -20,13 +20,16 @@ const heroMetadata = [
 
 let hasHeroIntroPlayed = false;
 
-const Hero = () => {
+const Hero = ({ introComplete = false }) => {
   const shouldReduceMotion = useReducedMotion();
   const skipEntrance = shouldReduceMotion || hasHeroIntroPlayed;
+  const canReveal = introComplete || skipEntrance;
 
   useEffect(() => {
-    hasHeroIntroPlayed = true;
-  }, []);
+    if (canReveal) {
+      hasHeroIntroPlayed = true;
+    }
+  }, [canReveal]);
 
   const handleScrollExplore = (e) => {
     const heroSection = e.currentTarget.closest('section');
@@ -44,8 +47,8 @@ const Hero = () => {
         <motion.div
           className="hero-masthead-meta"
           initial={skipEntrance ? false : { opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.36, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+          transition={{ duration: 0.38, delay: canReveal ? 0.04 : 0, ease: [0.16, 1, 0.3, 1] }}
         >
           <span>{personalDetails.education.institution}</span>
           <span className="meta-sep" aria-hidden="true">/</span>
@@ -62,10 +65,14 @@ const Hero = () => {
               initial={
                 skipEntrance
                   ? false
-                  : { opacity: 0, clipPath: 'inset(0 0 100% 0)', y: 16 }
+                  : { opacity: 0, clipPath: 'inset(0 0 100% 0)', y: 18 }
               }
-              animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              animate={
+                canReveal
+                  ? { opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 }
+                  : { opacity: 0, clipPath: 'inset(0 0 100% 0)', y: 18 }
+              }
+              transition={{ duration: 0.54, delay: canReveal ? 0.1 : 0, ease: [0.16, 1, 0.3, 1] }}
             >
               {personalDetails.name}
             </motion.h1>
@@ -74,8 +81,8 @@ const Hero = () => {
           <motion.p
             className="hero-role-line"
             initial={skipEntrance ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.36, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.38, delay: canReveal ? 0.22 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             {personalDetails.primaryRoles.join('  —  ')}
           </motion.p>
@@ -87,8 +94,8 @@ const Hero = () => {
             <motion.p
               className="hero-editorial-headline"
               initial={skipEntrance ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.36, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.38, delay: canReveal ? 0.28 : 0, ease: [0.16, 1, 0.3, 1] }}
             >
               {personalDetails.headline}
             </motion.p>
@@ -96,8 +103,8 @@ const Hero = () => {
             <motion.p
               className="hero-editorial-sub"
               initial={skipEntrance ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.36, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.38, delay: canReveal ? 0.34 : 0, ease: [0.16, 1, 0.3, 1] }}
             >
               {personalDetails.subheadline}
             </motion.p>
@@ -105,8 +112,8 @@ const Hero = () => {
             <motion.div
               className="hero-cta-row"
               initial={skipEntrance ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.34, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              transition={{ duration: 0.36, delay: canReveal ? 0.4 : 0, ease: [0.16, 1, 0.3, 1] }}
             >
               <a href="#projects" className="btn-primary hero-primary-cta">
                 <span>View Case Studies</span>
@@ -132,10 +139,10 @@ const Hero = () => {
                   rel="noopener noreferrer"
                   className="editorial-profile-link"
                   initial={skipEntrance ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                   transition={{
-                    duration: 0.28,
-                    delay: 0.36 + idx * 0.035,
+                    duration: 0.3,
+                    delay: canReveal ? 0.45 + idx * 0.04 : 0,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                 >
@@ -151,10 +158,14 @@ const Hero = () => {
             initial={
               skipEntrance
                 ? false
-                : { opacity: 0, clipPath: 'inset(10% 0% 0% 0%)' }
+                : { opacity: 0, clipPath: 'inset(12% 0% 0% 0%)', y: 14 }
             }
-            animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-            transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            animate={
+              canReveal
+                ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', y: 0 }
+                : { opacity: 0, clipPath: 'inset(12% 0% 0% 0%)', y: 14 }
+            }
+            transition={{ duration: 0.56, delay: canReveal ? 0.18 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="hero-portrait-stage">
               <div className="hero-portrait-frame">
@@ -177,8 +188,8 @@ const Hero = () => {
           <motion.div
             className="hero-info-strip"
             initial={skipEntrance ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.34, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.36, delay: canReveal ? 0.5 : 0, ease: [0.16, 1, 0.3, 1] }}
             aria-label="Engineering Summary"
           >
             {heroMetadata.map((item) => (
@@ -192,8 +203,8 @@ const Hero = () => {
           <motion.div
             className="hero-scroll-row"
             initial={skipEntrance ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            animate={canReveal ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.32, delay: canReveal ? 0.58 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             <a
               href="#about"

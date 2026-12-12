@@ -112,24 +112,28 @@
 }
 
 .matrix-capability-item {
-  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 0.94rem;
   font-weight: 500;
   color: var(--text-primary);
-  padding-left: 14px;
 }
 
-.matrix-capability-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 1px;
-  background: var(--accent-primary);
-  transform: translateY(-50%);
-  opacity: 0.75;
+.capability-tech-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--accent-primary);
+  opacity: 0.9;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.matrix-capability-item:hover .capability-tech-icon {
+  transform: scale(1.12);
+  color: var(--accent-secondary);
 }
 
 @media (max-width: 900px) {

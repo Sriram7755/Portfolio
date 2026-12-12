@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { ScrollProgressBar } from './components/ui/MotionPrimitives';
 import GlobalAmbientBackground from './components/ui/GlobalAmbientBackground';
@@ -21,10 +21,20 @@ import Footer from './components/Footer/Footer';
 import './App.css';
 
 const App = () => {
+  const [introComplete, setIntroComplete] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroComplete(true);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="portfolio-app">
-        <WelcomeLightTrails />
+        <WelcomeLightTrails onComplete={handleIntroComplete} />
         <ScrollProgressBar />
         <GlobalAmbientBackground />
 
@@ -32,10 +42,10 @@ const App = () => {
           Skip to main content
         </a>
 
-        <Navbar />
+        <Navbar introComplete={introComplete} />
 
         <main id="main-content" className="content-main">
-          <Hero />
+          <Hero introComplete={introComplete} />
           <Stats />
           <About />
           <Skills />

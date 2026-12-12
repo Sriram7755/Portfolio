@@ -342,12 +342,6 @@ export const certificationsData = [
     link: "https://drive.google.com/file/d/1YlAow0ie4lfziKFT_SYDN087lNSQMnmR/view?usp=drive_link",
   },
   {
-    title: "Certified Python Programming",
-    issuer: "Infosys SpringBoard",
-    year: "2025",
-    badge: "Verified Course",
-  },
-  {
     title: "Certified Generative AI and ChatGPT",
     issuer: "GeeksforGeeks",
     year: "2025",

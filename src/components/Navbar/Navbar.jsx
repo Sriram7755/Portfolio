@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { FaBars, FaTimes, FaFileDownload, FaSun, FaMoon } from 'react-icons/fa';
 import { personalDetails } from '../../data/portfolioData';
 import './Navbar.css';
@@ -16,10 +16,21 @@ const navItems = [
   { name: 'Contact', href: '#contact' },
 ];
 
-const Navbar = () => {
+let hasNavbarIntroPlayed = false;
+
+const Navbar = ({ introComplete = false }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const skipEntrance = shouldReduceMotion || hasNavbarIntroPlayed;
+  const canReveal = introComplete || skipEntrance;
+
+  useEffect(() => {
+    if (canReveal) {
+      hasNavbarIntroPlayed = true;
+    }
+  }, [canReveal]);
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('portfolio-theme');
     return saved === 'light' || saved === 'dark' ? saved : 'dark';
@@ -84,22 +95,37 @@ const Navbar = () => {
   return (
     <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
-        <a href="#home" className="nav-logo" aria-label="Sriram S Home">
+        <motion.a
+          href="#home"
+          className="nav-logo"
+          aria-label="Sriram S Home"
+          initial={skipEntrance ? false : { opacity: 0, y: -16 }}
+          animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
+          transition={{ duration: 0.38, delay: canReveal ? 0.02 : 0, ease: [0.16, 1, 0.3, 1] }}
+        >
           <span className="logo-wordmark">
             Sriram<span className="logo-accent">.</span>
           </span>
-        </a>
+        </motion.a>
 
         <nav className="desktop-nav" aria-label="Primary Navigation">
-          {navItems.map((item) => {
+          {navItems.map((item, idx) => {
             const sectionId = item.href.substring(1);
             const isActive = activeSection === sectionId;
+            const startY = idx % 2 === 0 ? -20 : 20;
             return (
-              <a
+              <motion.a
                 key={item.name}
                 href={item.href}
                 className={`nav-link ${isActive ? 'active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
+                initial={skipEntrance ? false : { opacity: 0, y: startY }}
+                animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: startY }}
+                transition={{
+                  duration: 0.42,
+                  delay: canReveal ? 0.05 + idx * 0.04 : 0,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
               >
                 <span>{item.name}</span>
                 {isActive && (
@@ -109,46 +135,55 @@ const Navbar = () => {
                     transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   />
                 )}
-              </a>
+              </motion.a>
             );
           })}
         </nav>
 
         <div className="nav-actions">
-          <button
+          <motion.button
             type="button"
             className="theme-toggle-btn"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            initial={skipEntrance ? false : { opacity: 0, y: 20 }}
+            animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.4, delay: canReveal ? 0.42 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             {theme === 'dark' ? (
               <FaSun className="theme-icon sun" aria-hidden="true" />
             ) : (
               <FaMoon className="theme-icon moon" aria-hidden="true" />
             )}
-          </button>
+          </motion.button>
 
-          <a
+          <motion.a
             href={personalDetails.resumeLink}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-resume-nav"
+            initial={skipEntrance ? false : { opacity: 0, y: -20 }}
+            animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
+            transition={{ duration: 0.4, delay: canReveal ? 0.46 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             <FaFileDownload className="btn-icon-shift" aria-hidden="true" />
             <span>Resume</span>
-          </a>
+          </motion.a>
 
-          <button
+          <motion.button
             type="button"
             className="mobile-toggle"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
+            initial={skipEntrance ? false : { opacity: 0, y: 20 }}
+            animate={canReveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.38, delay: canReveal ? 0.14 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             {mobileMenuOpen ? <FaTimes /> : <FaBars />}
-          </button>
+          </motion.button>
         </div>
       </div>
 

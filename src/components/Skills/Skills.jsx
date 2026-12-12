@@ -9,7 +9,54 @@ import {
   FaCloud,
   FaTools,
   FaLayerGroup,
+  FaJava,
+  FaMobileAlt,
+  FaPalette,
+  FaExchangeAlt,
+  FaCubes,
+  FaProjectDiagram,
+  FaNetworkWired,
+  FaCommentDots,
+  FaRobot,
+  FaSitemap,
+  FaMicrochip,
+  FaCodeBranch,
 } from 'react-icons/fa';
+import {
+  SiPython,
+  SiJavascript,
+  SiC,
+  SiCplusplus,
+  SiHtml5,
+  SiCss3,
+  SiReact,
+  SiFramer,
+  SiSpringboot,
+  SiSpring,
+  SiHibernate,
+  SiFlask,
+  SiFastapi,
+  SiJsonwebtokens,
+  SiScikitlearn,
+  SiTensorflow,
+  SiLangchain,
+  SiMysql,
+  SiMongodb,
+  SiPostgresql,
+  SiFirebase,
+  SiAmazonwebservices,
+  SiDocker,
+  SiGithubactions,
+  SiMlflow,
+  SiRender,
+  SiGit,
+  SiGithub,
+  SiPostman,
+  SiGooglecolab,
+  SiVercel,
+  SiIntellijidea,
+} from 'react-icons/si';
+import { VscVscode } from 'react-icons/vsc';
 import { skillCategories } from '../../data/portfolioData';
 import { SectionHeader } from '../ui/MotionPrimitives';
 import './Skills.css';
@@ -23,6 +70,61 @@ const categoryIcons = {
   'Cloud & DevOps': FaCloud,
   'Core Concepts': FaLayerGroup,
   'Development Tools': FaTools,
+};
+
+const skillIcons = {
+  Java: FaJava,
+  Python: SiPython,
+  JavaScript: SiJavascript,
+  C: SiC,
+  'C++': SiCplusplus,
+  HTML5: SiHtml5,
+  CSS3: SiCss3,
+  'React.js': SiReact,
+  'Framer Motion': SiFramer,
+  'Responsive Design': FaMobileAlt,
+  'Modern UI/UX': FaPalette,
+  'Spring Boot': SiSpringboot,
+  'Spring MVC': SiSpring,
+  Hibernate: SiHibernate,
+  JPA: FaDatabase,
+  Flask: SiFlask,
+  FastAPI: SiFastapi,
+  'REST APIs': FaExchangeAlt,
+  Microservices: FaCubes,
+  'JWT Authentication': SiJsonwebtokens,
+  'Scikit-learn': SiScikitlearn,
+  TensorFlow: SiTensorflow,
+  'Supervised Learning': FaProjectDiagram,
+  'Unsupervised Learning': FaNetworkWired,
+  'Deep Learning': FaBrain,
+  'Neural Networks': FaNetworkWired,
+  NLP: FaCommentDots,
+  Transformers: FaRobot,
+  RAG: FaLayerGroup,
+  LangChain: SiLangchain,
+  LangGraph: FaSitemap,
+  MySQL: SiMysql,
+  MongoDB: SiMongodb,
+  PostgreSQL: SiPostgresql,
+  ChromaDB: FaDatabase,
+  Firebase: SiFirebase,
+  'AWS (EC2, ECS, ECR, IAM, Route 53, ELB, Auto Scaling)': SiAmazonwebservices,
+  Docker: SiDocker,
+  'GitHub Actions': SiGithubactions,
+  MLflow: SiMlflow,
+  Render: SiRender,
+  OOP: FaCubes,
+  'Data Structures & Algorithms (DSA)': FaCodeBranch,
+  DBMS: FaDatabase,
+  'Operating Systems': FaMicrochip,
+  Git: SiGit,
+  GitHub: SiGithub,
+  Postman: SiPostman,
+  'Google Colab': SiGooglecolab,
+  Vercel: SiVercel,
+  'VS Code': VscVscode,
+  'IntelliJ IDEA': SiIntellijidea,
 };
 
 const Skills = () => {
@@ -81,11 +183,17 @@ const Skills = () => {
 
                 <div className="matrix-items-col">
                   <ul className="matrix-capability-list">
-                    {cat.skills.map((skill) => (
-                      <li key={skill} className="matrix-capability-item">
-                        {skill}
-                      </li>
-                    ))}
+                    {cat.skills.map((skill) => {
+                      const SkillIcon = skillIcons[skill] || Icon;
+                      return (
+                        <li key={skill} className="matrix-capability-item">
+                          <span className="capability-tech-icon" aria-hidden="true">
+                            <SkillIcon />
+                          </span>
+                          <span>{skill}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </motion.div>

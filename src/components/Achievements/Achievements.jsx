@@ -74,7 +74,7 @@ const buildCategories = () => {
       label: 'Certifications',
       navMeta: `${certificationsData.length} Credentials`,
       icon: FaCertificate,
-      organization: 'Oracle • AWS • HackerRank • Udemy • Infosys • GeeksforGeeks',
+      organization: 'Oracle • AWS • HackerRank • Udemy • GeeksforGeeks',
       title: 'Verified Technical Certifications',
       mainStat: String(certificationsData.length),
       mainStatLabel: 'Verified Credentials',

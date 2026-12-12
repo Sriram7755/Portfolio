@@ -1,88 +1,120 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SiLeetcode, SiGeeksforgeeks } from 'react-icons/si';
-import { FaCode, FaExternalLinkAlt, FaTrophy, FaMedal } from 'react-icons/fa';
+import { FaCode, FaArrowUp } from 'react-icons/fa';
 import { codingProfiles } from '../../data/portfolioData';
+import { SectionHeader, CountUpValue } from '../ui/MotionPrimitives';
 import './CodingProfiles.css';
 
 const getProfileIcon = (platform) => {
   switch (platform) {
     case 'LeetCode':
-      return <SiLeetcode className="platform-icon leetcode" />;
+      return <SiLeetcode className="platform-icon leetcode" aria-hidden="true" />;
     case 'GeeksforGeeks':
-      return <SiGeeksforgeeks className="platform-icon gfg" />;
+      return <SiGeeksforgeeks className="platform-icon gfg" aria-hidden="true" />;
     default:
-      return <FaCode className="platform-icon skillrack" />;
+      return <FaCode className="platform-icon skillrack" aria-hidden="true" />;
   }
 };
 
 const CodingProfiles = () => {
-  return (
-    <section id="profiles" className="profiles-section">
-      <div className="section-container">
-        
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">05 // Algorithmic Proficiency</span>
-          <h2 className="section-title">Competitive Coding Profiles</h2>
-          <p className="section-subtitle">
-            Consistent problem-solving metrics across top competitive programming platforms.
-          </p>
-        </div>
+  const [leadProfile, ...secondaryProfiles] = codingProfiles;
 
-        {/* Profiles Grid */}
-        <div className="profiles-grid">
-          {codingProfiles.map((profile, idx) => (
-            <motion.div
-              key={profile.platform}
-              className="profile-card glass-card"
-              initial={{ opacity: 0, y: 20 }}
+  return (
+    <section id="profiles" className="profiles-section section-divider">
+      <div className="section-container">
+        <SectionHeader
+          tag="Algorithmic Practice"
+          title="Competitive Coding Profiles"
+        />
+
+        <div className="profiles-asymmetric-layout">
+          {/* Lead Highlight Banner */}
+          {leadProfile && (
+            <motion.a
+              href={leadProfile.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="profile-lead-row glass-subtle interactive"
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.15 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* Card Header */}
-              <div className="profile-card-header">
-                <div className="platform-info">
-                  {getProfileIcon(profile.platform)}
+              <div className="lead-identity">
+                {getProfileIcon(leadProfile.platform)}
+                <div>
+                  <div className="lead-platform-name">{leadProfile.platform}</div>
+                  <div className="lead-username">@{leadProfile.username}</div>
+                </div>
+              </div>
+
+              <div className="lead-metric-group">
+                <div className="lead-metric">
+                  <span className="lead-metric-val">
+                    <CountUpValue value={leadProfile.solved} />
+                  </span>
+                  <span className="lead-metric-lbl">Problems Solved</span>
+                </div>
+                <div className="lead-metric">
+                  <span className="lead-metric-text">{leadProfile.rating}</span>
+                  <span className="lead-metric-lbl">Peak Rating</span>
+                </div>
+                <div className="lead-metric">
+                  <span className="lead-metric-text">{leadProfile.rank}</span>
+                  <span className="lead-metric-lbl">Standing</span>
+                </div>
+              </div>
+
+              <span className="profile-arrow-cta" aria-hidden="true">
+                <FaArrowUp className="diagonal-arrow" />
+              </span>
+            </motion.a>
+          )}
+
+          {/* Secondary Asymmetric Split */}
+          <div className="profiles-secondary-grid">
+            {secondaryProfiles.map((profile, idx) => (
+              <motion.a
+                key={profile.platform}
+                href={profile.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="profile-secondary-row glass-subtle interactive"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.38, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="sec-header">
+                  <div className="lead-identity">
+                    {getProfileIcon(profile.platform)}
+                    <div>
+                      <div className="lead-platform-name">{profile.platform}</div>
+                      <div className="lead-username">@{profile.username}</div>
+                    </div>
+                  </div>
+                  <span className="profile-arrow-cta" aria-hidden="true">
+                    <FaArrowUp className="diagonal-arrow" />
+                  </span>
+                </div>
+
+                <div className="sec-metrics">
                   <div>
-                    <h3 className="platform-name">{profile.platform}</h3>
-                    <span className="platform-username">@{profile.username}</span>
+                    <span className="sec-val">
+                      <CountUpValue value={profile.solved} />
+                    </span>
+                    <span className="lead-metric-lbl">Solved</span>
+                  </div>
+                  <div>
+                    <span className="sec-sub">{profile.rating}</span>
+                    <span className="lead-metric-lbl">{profile.rank}</span>
                   </div>
                 </div>
-                <a
-                  href={profile.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="profile-external-btn"
-                  title={`View ${profile.platform} Profile`}
-                >
-                  <FaExternalLinkAlt />
-                </a>
-              </div>
-
-              {/* Stat Metric Grid */}
-              <div className="profile-stats-row">
-                <div className="profile-stat-box">
-                  <span className="stat-box-value gradient-text">{profile.solved}</span>
-                  <span className="stat-box-label">Problems Solved</span>
-                </div>
-
-                <div className="profile-stat-box">
-                  <span className="stat-box-metric">{profile.rating}</span>
-                  <span className="stat-box-label">Rating / Score</span>
-                </div>
-              </div>
-
-              {/* Footer Rank Badge */}
-              <div className="profile-footer">
-                <FaTrophy className="trophy-icon" style={{ color: profile.accent }} />
-                <span className="profile-rank-text">{profile.rank}</span>
-              </div>
-            </motion.div>
-          ))}
+              </motion.a>
+            ))}
+          </div>
         </div>
-
       </div>
     </section>
   );

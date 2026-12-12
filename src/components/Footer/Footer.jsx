@@ -13,34 +13,33 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-top">
-          {/* Left Brand */}
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
-              <span className="logo-icon">&lt;/&gt;</span>
-              <span>SRIRAM S</span>
+              <span className="logo-mark">&lt;/&gt;</span>
+              <span>Sriram S</span>
             </a>
             <p className="footer-tagline">
-              Software Engineer | AI/ML Engineer | AWS Specialist
+              Software Engineer &bull; AI/ML Engineer &bull; Backend &amp; Cloud Systems
             </p>
           </div>
 
-          {/* Center Navigation Links */}
-          <div className="footer-nav">
+          <nav className="footer-nav" aria-label="Footer Navigation">
+            <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
-            <a href="#profiles">Profiles</a>
             <a href="#achievements">Achievements</a>
+            <a href="#education">Education</a>
             <a href="#contact">Contact</a>
-          </div>
+          </nav>
 
-          {/* Right Socials & Back to Top */}
           <div className="footer-socials">
             <a
               href={personalDetails.socials.github}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub"
               title="GitHub"
             >
               <FaGithub />
@@ -49,6 +48,7 @@ const Footer = () => {
               href={personalDetails.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn"
               title="LinkedIn"
             >
               <FaLinkedin />
@@ -57,26 +57,33 @@ const Footer = () => {
               href={personalDetails.socials.leetcode}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LeetCode"
               title="LeetCode"
             >
               <SiLeetcode />
             </a>
             <a
               href={`mailto:${personalDetails.contact.email}`}
+              aria-label="Email"
               title="Email"
             >
               <FaEnvelope />
             </a>
-            <button onClick={scrollToTop} className="btn-back-top" title="Back to Top">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="btn-back-top"
+              aria-label="Back to Top"
+              title="Back to Top"
+            >
               <FaArrowUp />
             </button>
           </div>
         </div>
 
-        {/* Footer Bottom */}
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Sriram S. All rights reserved.</p>
-          <p className="footer-credit">Built with React, Vite & Framer Motion</p>
+          <p>&copy; {new Date().getFullYear()} Sriram S. All rights reserved.</p>
+          <p className="footer-credit">Built with React &amp; Vite</p>
         </div>
       </div>
     </footer>

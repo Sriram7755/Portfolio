@@ -1,74 +1,369 @@
-/* Achievements Styling */
 .achievements-section {
   position: relative;
 }
 
-.achievements-grid {
+.achievements-split-layout {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 32px;
+  align-items: start;
 }
 
-.achievement-card {
-  padding: 28px;
+/* LEFT PANEL: Dynamic Achievement Details */
+.achievement-detail-panel {
+  padding: 32px;
+  min-height: 410px;
+}
+
+.detail-panel-inner {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  position: relative;
-  overflow: hidden;
+  gap: 20px;
 }
 
-.achievement-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--gradient-brand);
-}
-
-.ach-badge-row {
+.detail-header-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
 
-.ach-year-badge {
+.detail-org {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.25);
-  color: var(--accent-cyan);
+  gap: 9px;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
 }
 
-.ach-event-tag {
-  font-size: 0.825rem;
-  color: var(--text-dim);
-  font-weight: 500;
+.detail-org-icon {
+  font-size: 1rem;
 }
 
-.ach-title {
+.detail-title {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
   font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.3;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-.ach-description {
+/* Statistics Strip inside Left Panel */
+.detail-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.detail-main-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 32px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.main-stat-value {
+  font-family: var(--font-heading);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.main-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.detail-supporting-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  flex: 1;
+}
+
+.supporting-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.supporting-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.supporting-stat-val {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detail-description {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Detailed Highlights List */
+.detail-highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.detail-highlight-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.highlight-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.highlight-row-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.highlight-row-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-secondary);
+}
+
+.highlight-row-desc {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.highlight-verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.highlight-verify-link:hover {
+  text-decoration: underline;
+}
+
+/* Real Award Photos Row */
+.detail-photos-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.detail-photo-thumb {
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  aspect-ratio: 16 / 10;
+}
+
+.detail-photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.detail-footer-action {
+  padding-top: 4px;
+}
+
+.detail-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-primary-border);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.detail-external-link:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--btn-primary-text);
+}
+
+/* RIGHT PANEL: Vertical Selectable Navigation List */
+.achievement-nav-panel {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.achievement-nav-item {
+  position: relative;
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.achievement-nav-item:hover {
+  background: var(--accent-primary-soft);
+  color: var(--text-primary);
+}
+
+.achievement-nav-item.active {
+  background: var(--accent-primary-soft);
+  color: var(--text-primary);
+}
+
+.nav-item-indicator {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.achievement-nav-item.active .nav-item-indicator {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.nav-item-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  min-width: 20px;
+}
+
+.achievement-nav-item.active .nav-item-index {
+  color: var(--accent-primary);
+}
+
+.nav-item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-muted);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
-@media (max-width: 768px) {
-  .achievements-grid {
+.achievement-nav-item.active .nav-item-icon {
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.nav-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nav-item-label {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.nav-item-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.achievement-nav-item.active .nav-item-meta {
+  color: var(--accent-primary);
+}
+
+/* Responsive: Mobile shows selected content first, navigation list below */
+@media (max-width: 900px) {
+  .achievements-split-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .achievement-detail-panel {
+    padding: 24px;
+    min-height: auto;
+  }
+  .detail-main-stat {
+    padding-right: 0;
+    border-right: none;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .achievement-detail-panel {
+    padding: 20px;
+  }
+  .detail-photos-strip {
     grid-template-columns: 1fr;
   }
 }

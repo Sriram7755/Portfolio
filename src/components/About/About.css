@@ -1,194 +1,134 @@
-/* About Section Styling */
 .about-section {
   position: relative;
 }
 
-.about-grid {
+.about-editorial-grid {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 36px;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 48px;
   align-items: start;
 }
 
-.about-left {
+.about-rail {
+  grid-column: span 5;
+  position: sticky;
+  top: 92px;
+}
+
+.about-facts-panel {
+  margin-top: 28px;
+  padding: 6px 22px;
+}
+
+.fact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.fact-row:last-child {
+  border-bottom: none;
+}
+
+.fact-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
+
+.fact-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fact-value.highlight {
+  color: var(--accent-primary);
+}
+
+/* Right Essay Column */
+.about-essay-col {
+  grid-column: span 7;
   display: flex;
   flex-direction: column;
   gap: 24px;
+  padding-top: 8px;
 }
 
-.about-image-card {
-  position: relative;
-  overflow: hidden;
-  padding: 12px;
-  text-align: center;
+.about-lead {
+  font-size: clamp(1.2rem, 1.8vw, 1.42rem);
+  line-height: 1.62;
+  color: var(--text-primary);
+  font-weight: 400;
 }
 
-.about-profile-img {
-  width: 100%;
-  max-height: 380px;
-  object-fit: cover;
-  border-radius: 12px;
-  filter: grayscale(15%) contrast(105%);
-  transition: var(--transition-smooth);
-}
-
-.about-image-card:hover .about-profile-img {
-  filter: grayscale(0%) contrast(100%);
-  transform: scale(1.02);
-}
-
-.about-badge-overlay {
-  position: absolute;
-  bottom: 24px;
-  left: 24px;
-  right: 24px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.degree-tag,
-.cgpa-tag {
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(7, 9, 14, 0.85);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.8rem;
+.about-lead strong {
+  color: var(--accent-primary);
   font-weight: 600;
-  color: var(--accent-cyan);
 }
 
-.cgpa-tag {
-  color: var(--accent-emerald);
+.about-body {
+  font-size: 1.03rem;
+  line-height: 1.78;
+  color: var(--text-secondary);
 }
 
-/* Education Card */
-.education-card {
-  padding: 24px;
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-}
-
-.edu-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: rgba(99, 102, 241, 0.15);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: var(--accent-indigo);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  flex-shrink: 0;
-}
-
-.edu-details h3 {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.edu-degree {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-
-.edu-meta {
-  font-size: 0.8rem;
-  color: var(--text-dim);
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.edu-meta strong {
-  color: var(--accent-cyan);
-}
-
-/* Right Column Narrative */
-.about-narrative {
-  padding: 36px;
-}
-
-.narrative-heading {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 16px;
-  line-height: 1.3;
-}
-
-.narrative-p {
-  font-size: 1.02rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-.narrative-p strong {
-  color: var(--text-main);
-}
-
-.about-pillars {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-top: 28px;
-  padding-top: 24px;
+/* Open Editorial Columns (No Boxed Cards) */
+.about-pillars-editorial {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 32px;
   border-top: 1px solid var(--border-subtle);
 }
 
-.pillar-item {
+.editorial-pillar-col {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.pillar-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.25);
-  color: var(--accent-cyan);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-.pillar-item h4 {
-  font-size: 1rem;
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-main);
-  margin-bottom: 2px;
+  color: var(--accent-primary);
 }
 
-.pillar-item p {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+.pillar-heading {
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
-@media (max-width: 992px) {
-  .about-grid {
+.pillar-copy {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .about-editorial-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .about-rail,
+  .about-essay-col {
+    grid-column: span 1;
+    position: static;
   }
 }
 
 @media (max-width: 640px) {
-  .about-narrative {
-    padding: 24px;
-  }
-  .narrative-heading {
-    font-size: 1.25rem;
+  .about-pillars-editorial {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }

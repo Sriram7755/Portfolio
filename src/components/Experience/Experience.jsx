@@ -1,76 +1,74 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaBriefcase, FaBuilding, FaCheckCircle } from 'react-icons/fa';
+import React, { useRef } from 'react';
+import { motion, useScroll, useReducedMotion } from 'framer-motion';
 import { experienceData } from '../../data/portfolioData';
+import { SectionHeader } from '../ui/MotionPrimitives';
 import './Experience.css';
 
 const Experience = () => {
-  return (
-    <section id="experience" className="experience-section">
-      <div className="section-container">
-        
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">03 // Professional History</span>
-          <h2 className="section-title">Work & Internship Experience</h2>
-          <p className="section-subtitle">
-            Hands-on software development and MLOps engineering roles.
-          </p>
-        </div>
+  const timelineRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 60%'],
+  });
 
-        {/* Timeline Container */}
-        <div className="experience-timeline">
-          <div className="timeline-line"></div>
+  return (
+    <section id="experience" className="experience-section section-divider">
+      <div className="section-container">
+        <SectionHeader
+          tag="03 / Experience"
+          title="Work & Internship History"
+        />
+
+        <div className="editorial-timeline" ref={timelineRef}>
+          <div className="timeline-track" aria-hidden="true">
+            <motion.div
+              className="timeline-track-progress"
+              style={{ scaleY: shouldReduceMotion ? 1 : scrollYProgress }}
+            />
+          </div>
 
           {experienceData.map((exp, index) => (
-            <motion.div
-              key={exp.company}
-              className="timeline-item"
-              initial={{ opacity: 0, y: 30 }}
+            <motion.article
+              key={`${exp.company}-${exp.role}`}
+              className="timeline-entry"
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.42, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* Timeline Icon Node */}
-              <div className="timeline-node">
-                <FaBriefcase />
+              <div className="timeline-marker" aria-hidden="true">
+                <span className="marker-dot" />
               </div>
 
-              {/* Card Body */}
-              <div className="timeline-content glass-card">
-                <div className="exp-card-header">
-                  <div>
-                    <h3 className="exp-role">{exp.role}</h3>
-                    <div className="exp-company">
-                      <FaBuilding /> <span>{exp.company}</span>
-                      <span className="exp-type-badge">{exp.type}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Key Bullet Points */}
-                <ul className="exp-points">
-                  {exp.points.map((point, i) => (
-                    <li key={i}>
-                      <FaCheckCircle className="check-icon" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Tech Chips */}
-                <div className="exp-skills">
-                  {exp.skills.map((skill) => (
-                    <span key={skill} className="exp-skill-tag">
-                      {skill}
+              <div className="timeline-entry-grid">
+                <div className="timeline-meta-col">
+                  <div className="exp-meta-top">
+                    <span className="exp-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="exp-type-label">
+                      {exp.type}{exp.year ? ` · ${exp.year}` : ''}
                     </span>
-                  ))}
+                  </div>
+                  <h3 className="exp-role-title">{exp.role}</h3>
+                  <p className="exp-company-name">{exp.company}</p>
+                </div>
+
+                <div className="timeline-detail-col">
+                  <ul className="exp-contributions">
+                    {exp.points.map((point, i) => (
+                      <li key={i}>{point}</li>
+                    ))}
+                  </ul>
+
+                  <p className="exp-stack-line">
+                    <span className="stack-prefix">Stack:</span>{' '}
+                    {exp.skills.join(' · ')}
+                  </p>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
-
       </div>
     </section>
   );

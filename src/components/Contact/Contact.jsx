@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaPaperPlane, FaLinkedin, FaGithub, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
+import {
+  FaEnvelope,
+  FaPaperPlane,
+  FaArrowUp,
+  FaCheckCircle,
+  FaExclamationTriangle,
+} from 'react-icons/fa';
 import { personalDetails } from '../../data/portfolioData';
+import { TextReveal } from '../ui/MotionPrimitives';
 import './Contact.css';
 
 const Contact = () => {
@@ -56,105 +63,117 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="contact-section">
+    <section id="contact" className="contact-section section-divider">
       <div className="section-container">
-        
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">08 // Get In Touch</span>
-          <h2 className="section-title">Let's build something useful.</h2>
-          <p className="section-subtitle">
-            Have a project, engineering opportunity, or technical problem worth discussing? Let's connect.
-          </p>
-        </div>
-
-        <div className="contact-grid">
-          {/* Left Column: Direct Info Cards */}
+        <div className="contact-editorial-grid">
+          {/* Left Bold Typography Closing Column */}
           <motion.div
-            className="contact-info-col"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            className="contact-typography-col"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="contact-info-card glass-card">
-              <h3 className="info-title">Contact Information</h3>
-              <p className="info-p">
-                Feel free to reach out directly via email, phone, or LinkedIn. I am actively exploring Software Engineering & AI opportunities.
-              </p>
+            <span className="section-tag">07 / Contact</span>
 
-              <div className="contact-details-list">
-                <a href={`mailto:${personalDetails.contact.email}`} className="contact-item">
-                  <div className="contact-icon-box">
-                    <FaEnvelope />
-                  </div>
-                  <div>
-                    <span className="item-label">Email</span>
-                    <span className="item-value">{personalDetails.contact.email}</span>
-                  </div>
-                </a>
+            <TextReveal
+              text="Let's build reliable software together."
+              as="h2"
+              className="contact-display-heading"
+            />
 
-                <a href={`tel:${personalDetails.contact.phone}`} className="contact-item">
-                  <div className="contact-icon-box">
-                    <FaPhoneAlt />
-                  </div>
-                  <div>
-                    <span className="item-label">Phone</span>
-                    <span className="item-value">{personalDetails.contact.phone}</span>
-                  </div>
-                </a>
+            <p className="contact-lead-copy">
+              Open to Software Engineering, Backend, and AI/ML roles.
+            </p>
 
-                <div className="contact-item">
-                  <div className="contact-icon-box">
-                    <FaMapMarkerAlt />
-                  </div>
-                  <div>
-                    <span className="item-label">Location</span>
-                    <span className="item-value">{personalDetails.contact.location}</span>
-                  </div>
+            <a
+              href={`mailto:${personalDetails.contact.email}`}
+              className="contact-email-display"
+            >
+              {personalDetails.contact.email}
+            </a>
+
+            <div className="contact-meta-rows">
+              {personalDetails.contact.secondaryEmail && (
+                <div className="contact-meta-item">
+                  <span className="contact-meta-label">Personal Email</span>
+                  <a
+                    href={`mailto:${personalDetails.contact.secondaryEmail}`}
+                    className="contact-meta-value"
+                  >
+                    {personalDetails.contact.secondaryEmail}
+                  </a>
                 </div>
+              )}
+              <div className="contact-meta-item">
+                <span className="contact-meta-label">Phone</span>
+                <a href={`tel:${personalDetails.contact.phone}`} className="contact-meta-value">
+                  {personalDetails.contact.phone}
+                </a>
               </div>
+              <div className="contact-meta-item">
+                <span className="contact-meta-label">Location</span>
+                <span className="contact-meta-value">{personalDetails.contact.location}</span>
+              </div>
+            </div>
 
-              {/* Direct Buttons */}
-              <div className="contact-quick-btns">
-                <a
-                  href={`mailto:${personalDetails.contact.email}`}
-                  className="btn-primary"
-                >
-                  <FaEnvelope /> Email Me
-                </a>
-                <a
-                  href={personalDetails.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  <FaLinkedin /> LinkedIn
-                </a>
-              </div>
+            <div className="contact-cta-strip">
+              <a href={`mailto:${personalDetails.contact.email}`} className="btn-primary">
+                <FaEnvelope aria-hidden="true" />
+                <span>Start a Conversation</span>
+              </a>
+              <a
+                href={personalDetails.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-ext-link"
+              >
+                <span>LinkedIn</span>
+                <FaArrowUp className="diagonal-arrow" aria-hidden="true" />
+              </a>
+              <a
+                href={personalDetails.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-ext-link"
+              >
+                <span>GitHub</span>
+                <FaArrowUp className="diagonal-arrow" aria-hidden="true" />
+              </a>
+              <a
+                href={personalDetails.resumeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-ext-link"
+              >
+                <span>Resume</span>
+                <FaArrowUp className="diagonal-arrow" aria-hidden="true" />
+              </a>
             </div>
           </motion.div>
 
-          {/* Right Column: Web3Forms Contact Form */}
+          {/* Right Preserved Web3Forms Message Panel */}
           <motion.div
             className="contact-form-col"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.42, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
-            <form onSubmit={handleSubmit} className="contact-form glass-card">
+            <form onSubmit={handleSubmit} className="contact-form glass-medium">
               <h3 className="form-title">Send a Direct Message</h3>
 
               {status.type === 'success' && (
-                <div className="alert-box alert-success">
-                  <FaCheckCircle /> <span>{status.msg}</span>
+                <div className="alert-box alert-success" role="status">
+                  <FaCheckCircle aria-hidden="true" />
+                  <span>{status.msg}</span>
                 </div>
               )}
 
               {status.type === 'error' && (
-                <div className="alert-box alert-error">
-                  <FaExclamationTriangle /> <span>{status.msg}</span>
+                <div className="alert-box alert-error" role="alert">
+                  <FaExclamationTriangle aria-hidden="true" />
+                  <span>{status.msg}</span>
                 </div>
               )}
 
@@ -164,7 +183,7 @@ const Contact = () => {
                   type="text"
                   id="name"
                   name="name"
-                  placeholder="e.g. John Doe"
+                  placeholder="e.g. Alex Rivera"
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -172,12 +191,12 @@ const Contact = () => {
               </div>
 
               <div className="form-group">
-                <label htmlFor="email">Your Email Address</label>
+                <label htmlFor="email">Email Address</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
-                  placeholder="e.g. john@example.com"
+                  placeholder="e.g. alex@company.com"
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -185,35 +204,31 @@ const Contact = () => {
               </div>
 
               <div className="form-group">
-                <label htmlFor="message">Your Message</label>
+                <label htmlFor="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
-                  rows="6"
-                  placeholder="Tell me about your project, team, or opportunity..."
+                  rows="5"
+                  placeholder="Share details about your role, team, or engineering project..."
                   value={formData.message}
                   onChange={handleChange}
                   required
-                ></textarea>
+                />
               </div>
 
-              <button
-                type="submit"
-                className="btn-primary w-full"
-                disabled={isSubmitting}
-              >
+              <button type="submit" className="btn-primary w-full" disabled={isSubmitting}>
                 {isSubmitting ? (
                   <span>Sending Message...</span>
                 ) : (
                   <>
-                    <FaPaperPlane /> <span>Send Message</span>
+                    <FaPaperPlane aria-hidden="true" />
+                    <span>Send Message</span>
                   </>
                 )}
               </button>
             </form>
           </motion.div>
         </div>
-
       </div>
     </section>
   );

@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Global Persistent Emerald Intelligence Background
+   Magnetic Neon Spotlight + Neon Grid Pulse
+   ========================================================================== */
+
+.global-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  --glow-opacity: 0.85;
+  --cursor-x: 50vw;
+  --cursor-y: 35vh;
+  --cursor-active: 0;
+}
+
+.global-ambient-bg[data-ambient-intensity="strong"] {
+  --glow-opacity: 1;
+}
+
+.global-ambient-bg[data-ambient-intensity="enhanced"] {
+  --glow-opacity: 0.92;
+}
+
+.global-ambient-bg[data-ambient-intensity="soft"] {
+  --glow-opacity: 0.62;
+}
+
+.global-ambient-bg[data-ambient-intensity="minimal"] {
+  --glow-opacity: 0.38;
+}
+
+/* Base Technical Grid (Preserved 56px Spacing) */
+.ambient-tech-grid-wrap {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 42%, #000 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 42%, #000 38%, transparent 100%);
+}
+
+.ambient-grid-horizontal,
+.ambient-grid-vertical {
+  position: absolute;
+  inset: 0;
+  background-size: 56px 56px;
+}
+
+.ambient-grid-horizontal {
+  background-image: linear-gradient(to bottom, rgba(0, 214, 159, 0.055) 1px, transparent 1px);
+}
+
+.ambient-grid-vertical {
+  background-image: linear-gradient(to right, rgba(0, 214, 159, 0.055) 1px, transparent 1px);
+}
+
+/* Aurora & Ambient Section Wash */
+.ambient-aurora-layer,
+.ambient-section-glow {
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: var(--glow-opacity);
+}
+
+.ambient-aurora-layer {
+  position: absolute;
+  inset: -15%;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(115px);
+  will-change: transform;
+}
+
+.aurora-emerald-primary {
+  width: 58vw;
+  max-width: 780px;
+  aspect-ratio: 1 / 1;
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(0, 214, 159, 0.14) 0%, rgba(0, 214, 159, 0.03) 48%, transparent 72%);
+  animation: auroraDriftA 26s ease-in-out infinite alternate;
+}
+
+.aurora-teal-secondary {
+  width: 52vw;
+  max-width: 700px;
+  aspect-ratio: 1 / 1;
+  top: 22%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(38, 198, 218, 0.11) 0%, rgba(38, 198, 218, 0.025) 50%, transparent 72%);
+  animation: auroraDriftB 31s ease-in-out infinite alternate;
+}
+
+.aurora-emerald-deep {
+  width: 48vw;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  bottom: -14%;
+  left: 26%;
+  background: radial-gradient(circle, rgba(0, 214, 159, 0.09) 0%, rgba(139, 195, 74, 0.03) 45%, transparent 72%);
+  animation: auroraDriftC 28s ease-in-out infinite alternate;
+}
+
+.ambient-section-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 18%, rgba(0, 214, 159, 0.075) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 38% at 82% 58%, rgba(38, 198, 218, 0.05) 0%, transparent 72%);
+}
+
+/* ==========================================================================
+   Magnetic Neon Spotlight + Neon Grid Pulse (Fine-pointer devices only)
+   ========================================================================== */
+.ambient-cursor-spotlight,
+.ambient-tech-grid-highlight,
+.ambient-grid-intersections {
+  position: absolute;
+  inset: 0;
+  opacity: var(--cursor-active, 0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.ambient-cursor-spotlight {
+  background: radial-gradient(
+    280px circle at var(--cursor-x) var(--cursor-y),
+    rgba(0, 214, 159, 0.095) 0%,
+    rgba(38, 198, 218, 0.04) 44%,
+    transparent 76%
+  );
+}
+
+.ambient-tech-grid-highlight {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(0, 214, 159, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 214, 159, 0.28) 1px, transparent 1px);
+  mask-image: radial-gradient(
+    240px circle at var(--cursor-x) var(--cursor-y),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    240px circle at var(--cursor-x) var(--cursor-y),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+}
+
+.ambient-grid-intersections {
+  background-size: 56px 56px;
+  background-image: radial-gradient(
+    circle at 0 0,
+    rgba(0, 214, 159, 0.62) 1.5px,
+    transparent 1.9px
+  );
+  mask-image: radial-gradient(
+    195px circle at var(--cursor-x) var(--cursor-y),
+    #000 0%,
+    rgba(0, 0, 0, 0.38) 50%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    195px circle at var(--cursor-x) var(--cursor-y),
+    #000 0%,
+    rgba(0, 0, 0, 0.38) 50%,
+    transparent 100%
+  );
+}
+
+.ambient-grid-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(0, 214, 159, 0.14) 0%,
+    rgba(0, 214, 159, 0.06) 42%,
+    rgba(38, 198, 218, 0.02) 64%,
+    transparent 74%
+  );
+  border: 1px solid rgba(0, 214, 159, 0.18);
+  transform: translate3d(var(--pulse-x, -300px), var(--pulse-y, -300px), 0) translate(-50%, -50%) scale(0.25);
+  will-change: transform, opacity;
+}
+
+.ambient-grid-pulse.is-pulsing {
+  animation: gridIntersectionPulse 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Light Theme Adjustments */
+:root[data-theme="light"] .aurora-emerald-primary {
+  background: radial-gradient(circle, rgba(0, 143, 107, 0.09) 0%, rgba(0, 143, 107, 0.02) 48%, transparent 72%);
+}
+
+:root[data-theme="light"] .aurora-teal-secondary {
+  background: radial-gradient(circle, rgba(13, 137, 152, 0.075) 0%, rgba(13, 137, 152, 0.015) 50%, transparent 72%);
+}
+
+:root[data-theme="light"] .aurora-emerald-deep {
+  background: radial-gradient(circle, rgba(0, 143, 107, 0.065) 0%, rgba(99, 155, 50, 0.02) 45%, transparent 72%);
+}
+
+:root[data-theme="light"] .ambient-section-glow {
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 18%, rgba(0, 143, 107, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 38% at 82% 58%, rgba(13, 137, 152, 0.035) 0%, transparent 72%);
+}
+
+:root[data-theme="light"] .ambient-grid-horizontal {
+  background-image: linear-gradient(to bottom, rgba(0, 143, 107, 0.048) 1px, transparent 1px);
+}
+
+:root[data-theme="light"] .ambient-grid-vertical {
+  background-image: linear-gradient(to right, rgba(0, 143, 107, 0.048) 1px, transparent 1px);
+}
+
+:root[data-theme="light"] .ambient-cursor-spotlight {
+  background: radial-gradient(
+    250px circle at var(--cursor-x) var(--cursor-y),
+    rgba(0, 143, 107, 0.06) 0%,
+    rgba(13, 137, 152, 0.022) 44%,
+    transparent 74%
+  );
+}
+
+:root[data-theme="light"] .ambient-tech-grid-highlight {
+  background-image:
+    linear-gradient(to right, rgba(0, 143, 107, 0.17) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 143, 107, 0.17) 1px, transparent 1px);
+}
+
+:root[data-theme="light"] .ambient-grid-intersections {
+  background-image: radial-gradient(
+    circle at 0 0,
+    rgba(0, 143, 107, 0.38) 1.4px,
+    transparent 1.8px
+  );
+}
+
+:root[data-theme="light"] .ambient-grid-pulse {
+  background: radial-gradient(
+    circle,
+    rgba(0, 143, 107, 0.08) 0%,
+    rgba(0, 143, 107, 0.03) 45%,
+    transparent 74%
+  );
+  border-color: rgba(0, 143, 107, 0.12);
+}
+
+/* Subtle Floating Particles */
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.ambient-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  opacity: 0.2;
+  will-change: transform, opacity;
+  animation-name: particleFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+:root[data-theme="light"] .ambient-particle {
+  opacity: 0.13;
+}
+
+@keyframes gridIntersectionPulse {
+  0% {
+    opacity: 0.36;
+    transform: translate3d(var(--pulse-x, -300px), var(--pulse-y, -300px), 0) translate(-50%, -50%) scale(0.22);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--pulse-x, -300px), var(--pulse-y, -300px), 0) translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes auroraDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-3%, 9%, 0) scale(0.98);
+  }
+}
+
+@keyframes auroraDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-7%, -4%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-3%, 6%, 0) scale(0.97);
+  }
+}
+
+@keyframes auroraDriftC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -6%, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(-5%, -2%, 0) scale(0.96);
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(10px, -28px, 0);
+    opacity: 0.14;
+  }
+}
+
+@media (max-width: 768px) {
+  .aurora-blob {
+    filter: blur(85px);
+  }
+  .ambient-grid-horizontal,
+  .ambient-grid-vertical,
+  .ambient-tech-grid-highlight,
+  .ambient-grid-intersections {
+    background-size: 44px 44px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ambient-cursor-spotlight,
+  .ambient-tech-grid-highlight,
+  .ambient-grid-intersections,
+  .ambient-grid-pulse {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .ambient-particle,
+  .ambient-grid-pulse.is-pulsing {
+    animation: none !important;
+  }
+  .ambient-aurora-layer,
+  .ambient-section-glow,
+  .ambient-cursor-spotlight,
+  .ambient-tech-grid-highlight,
+  .ambient-grid-intersections {
+    transition: none !important;
+  }
+  .ambient-cursor-spotlight,
+  .ambient-tech-grid-highlight,
+  .ambient-grid-intersections,
+  .ambient-grid-pulse {
+    display: none;
+  }
+}

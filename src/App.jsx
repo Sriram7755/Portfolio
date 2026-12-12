@@ -1,7 +1,8 @@
 import React from 'react';
-import ThreeCanvas from './components/3d/ThreeCanvas';
-import LoadingScreen from './components/ui/LoadingScreen';
-import ProgressIndicator from './components/ui/ProgressIndicator';
+import { MotionConfig } from 'framer-motion';
+import { ScrollProgressBar } from './components/ui/MotionPrimitives';
+import GlobalAmbientBackground from './components/ui/GlobalAmbientBackground';
+import WelcomeLightTrails from './components/ui/WelcomeLightTrails';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import Stats from './components/Stats/Stats';
@@ -9,41 +10,49 @@ import About from './components/About/About';
 import Skills from './components/Skills/Skills';
 import Experience from './components/Experience/Experience';
 import MyWork from './components/MyWork/MyWork';
-import CodingProfiles from './components/CodingProfiles/CodingProfiles';
 import Achievements from './components/Achievements/Achievements';
+import Internships from './components/Internships/Internships';
+import Hackathons from './components/Hackathons/Hackathons';
 import Certificates from './components/Certificates/Certificates';
+import CodingProfiles from './components/CodingProfiles/CodingProfiles';
+import Education from './components/Education/Education';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import './App.css';
 
 const App = () => {
   return (
-    <div className="portfolio-app">
-      {/* 3D Immersive WebGL Background */}
-      <ThreeCanvas />
+    <MotionConfig reducedMotion="user">
+      <div className="portfolio-app">
+        <WelcomeLightTrails />
+        <ScrollProgressBar />
+        <GlobalAmbientBackground />
 
-      {/* Preloader & Progress HUD */}
-      <LoadingScreen />
-      <ProgressIndicator />
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
 
-      {/* Floating Navigation Header */}
-      <Navbar />
+        <Navbar />
 
-      {/* Main Storytelling Content Overlay */}
-      <main className="content-overlay">
-        <Hero />
-        <Stats />
-        <About />
-        <Skills />
-        <Experience />
-        <MyWork />
-        <CodingProfiles />
-        <Achievements />
-        <Certificates />
-        <Contact />
-      </main>
+        <main id="main-content" className="content-main">
+          <Hero />
+          <Stats />
+          <About />
+          <Skills />
+          <Experience />
+          <MyWork />
+          <Achievements />
+          <Internships />
+          <Hackathons />
+          <Certificates />
+          <CodingProfiles />
+          <Education />
+          <Contact />
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 };
 

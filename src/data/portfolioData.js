@@ -5,12 +5,20 @@ export const personalDetails = {
   primaryRoles: ["Software Engineer", "AI/ML Engineer", "AWS / Cloud Practitioner"],
   headline: "Building software systems that turn complex problems into useful products.",
   subheadline:
-    "B.E. CSE (AI&ML) student focused on Java backend development, full-stack engineering, machine learning, and cloud technologies.",
+    "B.E. CSE (AI&ML) student focused on Java backend, full-stack engineering, machine learning, and AWS.",
   education: {
     institution: "Sri Eshwar College of Engineering",
     degree: "B.E. Computer Science & Engineering (AI & ML)",
-    cgpa: "8.19",
+    cgpa: "8.31",
+    cgpaNote: "8.31/10 (4th Semester)",
+    period: "2024–2028",
     status: "Undergraduate Student",
+    higherSecondary: {
+      institution: "Adharsh Vidhyalaya Matric Higher Secondary School",
+      qualification: "Higher Secondary",
+      percentage: "86.3%",
+      period: "2023–2024",
+    },
   },
   resumeLink: "https://drive.google.com/drive/folders/1XJbHzJlP9rC2C3cH0yQykbCMNrMiKYdN",
   socials: {
@@ -20,7 +28,8 @@ export const personalDetails = {
     gfg: "https://www.geeksforgeeks.org/user/sriramsettu7755/",
   },
   contact: {
-    email: "sriramsettu7755@gmail.com",
+    email: "sriram.s2024aiml@sece.ac.in",
+    secondaryEmail: "sriramsettu7755@gmail.com",
     phone: "+91 6383422492",
     location: "Sri Eshwar College Of Engineering, Coimbatore",
     web3formsKey: "c9b11431-7233-46f9-ae5b-126662d6c4f4",
@@ -28,8 +37,8 @@ export const personalDetails = {
 };
 
 export const quickStats = [
-  { label: "LeetCode Solved", value: "330+", subtext: "1531 Max Rating" },
-  { label: "GFG Solved", value: "300+", subtext: "Institute Rank 15 / 1200+" },
+  { label: "LeetCode Solved", value: "400+", subtext: "1,826 Max Rating" },
+  { label: "GFG Solved", value: "400+", subtext: "Institute Rank 10 / 1200+" },
   { label: "SkillRack Solved", value: "1300+", subtext: "Algorithmic Challenges" },
   { label: "Internships", value: "2", subtext: "Full Stack & MLOps" },
   { label: "Core Projects", value: "4", subtext: "Production Architectures" },
@@ -37,11 +46,15 @@ export const quickStats = [
 
 export const skillCategories = [
   {
-    category: "Languages",
+    category: "Programming Languages",
     skills: ["Java", "Python", "JavaScript", "C", "C++", "HTML5", "CSS3"],
   },
   {
-    category: "Backend & Architecture",
+    category: "Frontend Development",
+    skills: ["React.js", "Framer Motion", "Responsive Design", "Modern UI/UX"],
+  },
+  {
+    category: "Backend Development",
     skills: [
       "Spring Boot",
       "Spring MVC",
@@ -55,11 +68,7 @@ export const skillCategories = [
     ],
   },
   {
-    category: "Frontend",
-    skills: ["React.js", "Framer Motion", "Responsive Design", "Modern UI/UX"],
-  },
-  {
-    category: "AI / ML",
+    category: "AI & Machine Learning",
     skills: [
       "Scikit-learn",
       "TensorFlow",
@@ -75,23 +84,34 @@ export const skillCategories = [
     ],
   },
   {
-    category: "Databases & Vector DBs",
+    category: "Databases",
     skills: ["MySQL", "MongoDB", "PostgreSQL", "ChromaDB", "Firebase"],
   },
   {
-    category: "Cloud, MLOps & Tools",
+    category: "Cloud & DevOps",
     skills: [
-      "AWS (Learning / Hands-on)",
+      "AWS (EC2, ECS, ECR, IAM, Route 53, ELB, Auto Scaling)",
       "Docker",
-      "Git",
-      "GitHub",
       "GitHub Actions",
       "MLflow",
-      "Postman",
-      "VS Code",
-      "IntelliJ IDEA",
       "Render",
     ],
+  },
+  {
+    category: "Core Concepts",
+    skills: [
+      "OOP",
+      "Data Structures & Algorithms (DSA)",
+      "DBMS",
+      "Operating Systems",
+      "REST APIs",
+      "Microservices",
+      "JWT Authentication",
+    ],
+  },
+  {
+    category: "Development Tools",
+    skills: ["Git", "GitHub", "Postman", "Google Colab", "Vercel", "Render", "VS Code", "IntelliJ IDEA"],
   },
 ];
 
@@ -100,22 +120,22 @@ export const experienceData = [
     role: "Full Stack Development Intern",
     company: "Better Tomorrow",
     type: "Internship",
-    skills: ["React.js", "JavaScript", "REST API", "MongoDB", "Full Stack Development", "Problem Solving"],
+    year: "2026",
+    skills: ["React.js", "JavaScript", "REST APIs", "MongoDB"],
     points: [
-      "Engineered dynamic user interfaces and modular web components using React.js and modern JavaScript.",
-      "Integrated secure REST APIs with MongoDB database for efficient data retrieval and client state synchronization.",
-      "Collaborated on full-stack architecture optimizations and bug resolution for live web applications.",
+      "Built modular React.js interfaces and integrated secure REST APIs backed by MongoDB.",
+      "Collaborated on full-stack architecture optimizations and bug resolution for live web apps.",
     ],
   },
   {
     role: "MLOps Intern",
     company: "Aptitude Guru HEM",
     type: "Internship",
-    skills: ["Python", "Docker", "MLflow", "FastAPI", "Git", "GitHub Actions", "AWS", "ML Deployment"],
+    year: "2026",
+    skills: ["Python", "Docker", "MLflow", "FastAPI", "GitHub Actions", "AWS"],
     points: [
-      "Designed automated machine learning deployment pipelines utilizing FastAPI, Docker, and GitHub Actions.",
-      "Tracked model experiments, hyperparameter configurations, and metrics using MLflow.",
-      "Explored cloud infrastructure deployment on AWS and automated pipeline monitoring.",
+      "Built automated ML deployment pipelines using FastAPI, Docker, and GitHub Actions.",
+      "Tracked model experiments with MLflow and explored scalable deployment on AWS.",
     ],
   },
 ];
@@ -124,74 +144,101 @@ export const projectsData = [
   {
     id: "01",
     title: "MediQR",
-    subtitle: "Containerized Pharmacy Platform with Predictive ML Pipelines",
+    subtitle: "Containerized Pharmacy Platform with Predictive ML",
     category: "Full Stack + ML & MLOps",
     tech: ["FastAPI", "React.js", "MySQL", "Scikit-learn", "Docker"],
     description:
-      "Architected a containerized pharmacy platform deploying predictive demand forecasting and expiry-risk pipelines. Engineered a secure QR-based data retrieval system and role-based inventory workflows to optimize supply chain efficiency and patient compliance.",
+      "Containerized pharmacy platform combining predictive demand forecasting, expiry-risk ML pipelines, and QR-based patient record retrieval.",
+    features: [
+      "Demand forecasting & expiry-risk ML pipelines",
+      "Instant QR-based medical record lookup",
+      "Role-based inventory workflows in Docker",
+    ],
     github: "https://github.com/Sriram7755",
     problem:
-      "Pharmacies face significant losses from expired inventory and unpredictable medication demand, alongside inefficient patient record retrieval.",
+      "Pharmacies face inventory loss from expired stock, unpredictable demand, and slow record lookup.",
     solution:
-      "Built a unified platform with predictive ML models for demand forecasting, expiry risk classification, and instant QR-code medical record lookup.",
+      "Built predictive demand and expiry-risk models alongside instant QR-code medical record retrieval.",
     architecture:
-      "FastAPI REST backend connected to MySQL database & Scikit-learn inference engine, containerized via Docker and consumed by a modern React frontend.",
+      "FastAPI REST backend connected to MySQL & Scikit-learn inference, Dockerized for a React frontend.",
+    architectureFlow: ["React.js Client", "FastAPI REST API", "Scikit-learn ML + MySQL", "Docker Container"],
     outcome:
-      "Demonstrated significant reduction in inventory waste prediction error and streamlined patient checkouts via QR scanning.",
+      "Reduced inventory waste prediction error and streamlined patient checkouts via QR scanning.",
   },
   {
     id: "02",
     title: "Recall_IQ",
-    subtitle: "Automated LeetCode Solution Tracker & GitHub Sync Chrome Extension",
+    year: "2026",
+    subtitle: "LeetCode Solution Tracker & GitHub Sync Extension",
     category: "Chrome Extension + Full Stack",
     tech: ["JavaScript", "Manifest V3", "Spring Boot", "MongoDB", "GitHub"],
     description:
-      "A full-stack Chrome extension that automatically detects accepted LeetCode submissions, extracts problem details and source code, stores solutions in a centralized database, and synchronizes them with GitHub for tracking and portfolio management.",
+      "Full-stack Chrome extension that detects accepted LeetCode submissions, stores solutions in MongoDB, and syncs them automatically to GitHub.",
+    features: [
+      "Auto-detects accepted LeetCode submissions (Manifest V3)",
+      "Centralized code & problem metadata in MongoDB",
+      "Automated GitHub commits via Spring Boot API",
+    ],
     github: "https://github.com/Sriram7755",
     problem:
-      "Competitive programmers lose track of solved LeetCode solutions and struggle to consistently maintain a version-controlled repository of their progress.",
+      "Developers struggle to track solved LeetCode problems and keep a version-controlled GitHub log.",
     solution:
-      "Engineered an automated background script via Chrome Extension Manifest V3 that intercepts accepted submissions and syncs code directly to Spring Boot & GitHub.",
+      "Manifest V3 background scripts intercept accepted submissions and push them via Spring Boot to MongoDB and GitHub.",
     architecture:
-      "Manifest V3 content scripts & background workers → Java Spring Boot REST API → MongoDB storage & GitHub REST API commit automation.",
+      "Manifest V3 extension → Java Spring Boot REST API → MongoDB & GitHub REST API commit sync.",
+    architectureFlow: ["Manifest V3 Extension", "Spring Boot REST API", "MongoDB Storage", "GitHub Sync API"],
     outcome:
-      "Eliminates manual copying of code, automating daily portfolio updates for developers actively practicing DSA.",
+      "Eliminates manual code copying and automates daily DSA portfolio updates.",
   },
   {
     id: "03",
     title: "INAIVALAM",
-    subtitle: "Multi-Tenant AgriTech Mobile Ecosystem & Telemetry ML Platform",
+    year: "2025",
+    subtitle: "Multi-Tenant AgriTech Ecosystem & Telemetry ML",
     category: "Mobile + Cloud & ML",
     tech: ["Flutter", "Firebase", "Flask", "Python", "Scikit-learn", "REST APIs"],
     description:
-      "Developed a multi-tenant AgriTech mobile ecosystem for marketplace commerce and logistics. Integrated real-time telemetry data streams and predictive machine learning models with a serverless Firebase backend to deliver actionable cultivation insights.",
+      "Multi-tenant AgriTech mobile app for marketplace commerce and logistics, combining real-time telemetry with ML-driven crop insights.",
+    features: [
+      "Multi-tenant marketplace commerce & logistics",
+      "Real-time telemetry with serverless Firebase backend",
+      "Crop health & yield predictions via Flask ML API",
+    ],
     github: "https://github.com/Sriram7755",
     problem:
-      "Farmers and agricultural suppliers lack integrated tools for direct marketplace commerce, real-time weather/soil telemetry analysis, and crop recommendations.",
+      "Farmers lack unified tools for direct marketplace commerce, live telemetry, and crop yield insights.",
     solution:
-      "Created a unified multi-tenant app connecting farmers to buyers while delivering ML-driven crop health and harvest yield predictions.",
+      "Built a multi-tenant mobile ecosystem pairing Firebase realtime data with Flask ML inference.",
     architecture:
-      "Flutter mobile frontend connected to Firebase Auth & Realtime Database, integrated with Python Flask microservices for ML inference.",
+      "Flutter mobile app connected to Firebase Auth/RTDB and Python Flask ML microservices.",
+    architectureFlow: ["Flutter Mobile App", "Firebase Auth & RTDB", "Flask Microservices", "Scikit-learn Inference"],
     outcome:
-      "Award-winning AgriTech solution delivering real-time actionable insights to improve agricultural logistics and crop yields.",
+      "Award-winning AgriTech solution delivering actionable insights for crop yields and logistics.",
   },
   {
     id: "04",
-    title: "Legal AI Assistant",
-    subtitle: "Context-Aware Multilingual Legal Assistance & RAG Platform",
+    title: "Lexora — Legal AI Assistant",
+    year: "2025",
+    subtitle: "Multilingual Legal Assistance & RAG Platform",
     category: "AI / GenAI & RAG",
     tech: ["Python", "Flask", "DistilBERT", "LangGraph", "RAG", "ChromaDB"],
     description:
-      "Developed an AI-driven legal assistance platform providing multilingual legal guidance, document generation, and step-by-step legal workflows for Indian citizens. Integrated LLMs, RAG, and vector databases for context-aware legal information.",
+      "AI legal assistance platform offering multilingual legal guidance, document generation, and guided legal workflows powered by RAG and vector search.",
+    features: [
+      "Multilingual legal guidance & citizen workflows",
+      "Context-aware RAG with ChromaDB & LangGraph",
+      "DistilBERT classification & automated draft generation",
+    ],
     github: "https://github.com/Sriram7755",
     problem:
-      "Navigating complex Indian legal codes and procedures is overwhelming and costly for everyday citizens seeking legal clarity.",
+      "Navigating complex Indian legal statutes and procedures is slow and costly for citizens.",
     solution:
-      "Built a retrieval-augmented generation (RAG) assistant leveraging vector search over legal statutes and fine-tuned NLP models to provide instant guidance.",
+      "Engineered a RAG pipeline over legal statutes combining ChromaDB retrieval, LangGraph, and DistilBERT.",
     architecture:
-      "LangGraph workflow pipeline + ChromaDB vector embeddings + DistilBERT NLP classifier + Flask API backend delivering conversational answers.",
+      "LangGraph workflow + ChromaDB embeddings + DistilBERT classifier served via Flask API.",
+    architectureFlow: ["Multilingual Query", "LangGraph Workflow", "ChromaDB + DistilBERT", "Flask API Output"],
     outcome:
-      "Enables high-accuracy legal information retrieval and automated legal draft generation in natural language.",
+      "Delivers accurate legal retrieval and automated draft generation in natural language.",
   },
 ];
 
@@ -199,18 +246,18 @@ export const codingProfiles = [
   {
     platform: "LeetCode",
     username: "Sriram_7755",
-    solved: "330+",
-    rating: "1531 Max Rating",
-    rank: "Global Rank: 315,434",
+    solved: "400+",
+    rating: "1,826 Max Rating",
+    rank: "Global Rank: 64,736",
     link: "https://leetcode.com/u/Sriram_7755/",
     accent: "#FFA116",
   },
   {
     platform: "GeeksforGeeks",
     username: "sriramsettu7755",
-    solved: "300+",
+    solved: "400+",
     rating: "Overall Score: 950+",
-    rank: "Institute Rank: 15 / 1200+",
+    rank: "Institute Rank: 10 / 1200+",
     link: "https://www.geeksforgeeks.org/user/sriramsettu7755/",
     accent: "#2F9E44",
   },
@@ -229,32 +276,32 @@ export const achievementsData = [
   {
     year: "2026",
     title: "2nd Place — AGRI-HACKATHON",
-    event: "Agri-Hackathon 2026",
-    description: "Secured runner-up position for building an innovative ML-driven AgriTech solution for rural supply chains.",
+    event: "Industry Hackathon • 2026",
+    description: "Runner-up for building an ML-driven AgriTech solution for rural supply chains.",
   },
   {
     year: "2026",
     title: "Finalist — One Day Ideathon",
-    event: "NIT Trichy — 2026",
-    description: "Shortlisted among national top teams for presenting scalable software architecture solutions.",
+    event: "NIT Trichy • 2026",
+    description: "Shortlisted among national finalists for scalable software architecture design.",
   },
   {
     year: "2025",
     title: "Dr. Kalam Young Achiever Award",
-    event: "Dr. Kalam Awards 2025",
-    description: "Honored for outstanding technical excellence, project innovation, and academic contributions.",
+    event: "Dr. Kalam Awards • 2025",
+    description: "Honored for technical excellence, project innovation, and academic contributions.",
   },
   {
     year: "2025",
-    title: "1st Place — PRASHIDI National Level Project Expo",
-    event: "PRASHIDI 2025",
-    description: "Won 1st prize in the national level project exposition for full-stack system implementation.",
+    title: "1st Place — PRASHIDI National-Level Project Expo",
+    event: "PRASHIDI • 2025",
+    description: "1st prize in the national-level expo for full-stack system implementation.",
   },
   {
     year: "2025",
     title: "2nd Place — FRESHATHON",
-    event: "Freshathon Hackathon 2025",
-    description: "Secured 2nd place in a 24-hour rapid product development hackathon competition.",
+    event: "Intra-College Hackathon • 2025",
+    description: "2nd place in a 24-hour rapid product development hackathon.",
   },
 ];
 
@@ -266,19 +313,37 @@ export const certificationsData = [
     badge: "Official Certification",
   },
   {
-    title: "Java with AI",
+    title: "AWS Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    year: "2026",
+    badge: "Official Certification",
+  },
+  {
+    title: "AWS AI Practitioner",
+    issuer: "Amazon Web Services",
+    year: "2026",
+    badge: "Official Certification",
+  },
+  {
+    title: "Certified Software Engineer",
+    issuer: "HackerRank",
+    year: "2026",
+    badge: "Official Certification",
+  },
+  {
+    title: "Certified Java with AI",
     issuer: "Udemy",
     year: "2026",
     badge: "Specialization",
   },
   {
-    title: "Python Programming",
+    title: "Certified Python Programming",
     issuer: "Infosys SpringBoard",
     year: "2025",
     badge: "Verified Course",
   },
   {
-    title: "Generative AI and ChatGPT",
+    title: "Certified Generative AI and ChatGPT",
     issuer: "GeeksforGeeks",
     year: "2025",
     badge: "Specialization",

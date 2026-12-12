@@ -1,0 +1,234 @@
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary, #0B1110);
+  color: var(--text-primary, #F1F8F4);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.welcome-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.welcome-grid-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 214, 159, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 214, 159, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+
+[data-theme='light'] .welcome-grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgba(0, 143, 107, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 143, 107, 0.055) 1px, transparent 1px);
+}
+
+.welcome-radial-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 500px at 50% 50%,
+    rgba(0, 214, 159, 0.16) 0%,
+    rgba(38, 198, 218, 0.07) 42%,
+    transparent 74%
+  );
+  pointer-events: none;
+  animation: welcomeCentroidGlow 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+[data-theme='light'] .welcome-radial-glow {
+  background: radial-gradient(
+    circle 500px at 50% 50%,
+    rgba(0, 143, 107, 0.12) 0%,
+    rgba(13, 137, 152, 0.05) 42%,
+    transparent 74%
+  );
+}
+
+.welcome-trails-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Centroid zoom-out-to-settle: starts tiny at center -> expands oversized -> settles cleanly to exact size */
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  max-width: 640px;
+  transform-origin: center center;
+  opacity: 0;
+  transform: scale(0.08);
+  animation: welcomeCentroidBloom 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.welcome-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-primary, #00D69F);
+  margin: 0 0 0.75rem;
+}
+
+.welcome-eyebrow-sep {
+  opacity: 0.45;
+}
+
+.welcome-title {
+  margin: 0;
+  font-family: var(--font-sans, sans-serif);
+  font-size: clamp(3.15rem, 9vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text-primary, #F1F8F4);
+}
+
+.welcome-title-dot {
+  color: var(--accent-primary, #00D69F);
+}
+
+.welcome-subtitle {
+  margin: 0.9rem 0 1.65rem;
+  font-family: var(--font-sans, sans-serif);
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary, #A0B5AA);
+}
+
+.welcome-progress-track {
+  position: relative;
+  width: min(240px, 64vw);
+  height: 2px;
+  background-color: rgba(0, 214, 159, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+[data-theme='light'] .welcome-progress-track {
+  background-color: rgba(0, 143, 107, 0.16);
+}
+
+.welcome-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary, #00D69F), var(--accent-secondary, #26C6DA));
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: welcomeProgressFill 2.5s linear 0.05s forwards;
+}
+
+.welcome-skip-btn {
+  position: fixed;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  z-index: 3;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, rgba(0, 214, 159, 0.22));
+  background: rgba(20, 32, 28, 0.65);
+  backdrop-filter: blur(8px);
+  color: var(--text-secondary, #A0B5AA);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme='light'] .welcome-skip-btn {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary, #64776C);
+}
+
+.welcome-skip-btn:hover,
+.welcome-skip-btn:focus-visible {
+  color: var(--accent-primary, #00D69F);
+  border-color: var(--accent-primary, #00D69F);
+  outline: none;
+}
+
+@keyframes welcomeCentroidBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.08);
+    filter: blur(6px);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1.16);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes welcomeProgressFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes welcomeCentroidGlow {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.2);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .welcome-skip-btn {
+    right: 1rem;
+    bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-overlay,
+  .welcome-content,
+  .welcome-progress-fill,
+  .welcome-radial-glow {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

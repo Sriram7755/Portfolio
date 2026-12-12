@@ -1,112 +1,92 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaCodeBranch, FaServer, FaBrain } from 'react-icons/fa';
 import { personalDetails } from '../../data/portfolioData';
-import profile_img from '../../assets/profile1.jpg';
+import { TextReveal } from '../ui/MotionPrimitives';
 import './About.css';
+
+const focusPillars = [
+  {
+    index: '01',
+    title: 'Backend & Systems',
+    detail: 'Java, Spring Boot, FastAPI, Microservices, and REST APIs.',
+  },
+  {
+    index: '02',
+    title: 'AI, ML & RAG',
+    detail: 'Scikit-learn, TensorFlow, NLP, RAG, LangGraph, and MLOps.',
+  },
+  {
+    index: '03',
+    title: 'Algorithms & Cloud',
+    detail: '2,100+ DSA problems solved alongside Docker and AWS.',
+  },
+];
 
 const About = () => {
   return (
-    <section id="about" className="about-section">
+    <section id="about" className="about-section section-divider">
       <div className="section-container">
-        
-        {/* Section Header */}
-        <div className="section-header">
-          <span className="section-tag">01 // Engineering Focus</span>
-          <h2 className="section-title">About Me</h2>
-          <p className="section-subtitle">
-            Architecting robust software systems, machine learning pipelines, and backend solutions.
-          </p>
-        </div>
+        <div className="about-editorial-grid">
+          {/* Left Sticky Editorial Rail */}
+          <div className="about-rail">
+            <span className="section-tag">01 / About</span>
+            <TextReveal
+              text="Engineering Practical, Scalable & Intelligent Systems"
+              as="h2"
+              className="section-title"
+            />
 
-        <div className="about-grid">
-          {/* Left Column: Avatar & Quick Info */}
+            <aside className="about-facts-panel glass-subtle" aria-label="Academic Overview">
+              <div className="fact-row">
+                <span className="fact-label">Institution</span>
+                <span className="fact-value">{personalDetails.education.institution}</span>
+              </div>
+              <div className="fact-row">
+                <span className="fact-label">Degree</span>
+                <span className="fact-value">{personalDetails.education.degree}</span>
+              </div>
+              <div className="fact-row">
+                <span className="fact-label">Academic Standing</span>
+                <span className="fact-value highlight">
+                  CGPA {personalDetails.education.cgpaNote || personalDetails.education.cgpa} ({personalDetails.education.period})
+                </span>
+              </div>
+              <div className="fact-row">
+                <span className="fact-label">Location</span>
+                <span className="fact-value">{personalDetails.contact.location}</span>
+              </div>
+            </aside>
+          </div>
+
+          {/* Right Spacious Editorial Prose */}
           <motion.div
-            className="about-left"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            className="about-essay-col"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="about-image-card glass-card">
-              <img src={profile_img} alt="Sriram S Profile" className="about-profile-img" />
-              <div className="about-badge-overlay">
-                <span className="degree-tag">B.E. CSE (AI & ML)</span>
-                <span className="cgpa-tag">CGPA: {personalDetails.education.cgpa}</span>
-              </div>
-            </div>
+            <p className="about-lead">
+              Computer Science &amp; Engineering (AI &amp; ML) undergraduate focused on{' '}
+              <strong>Java backend development</strong>, <strong>full-stack engineering</strong>, and{' '}
+              <strong>applied machine learning</strong>.
+            </p>
 
-            {/* Education Card */}
-            <div className="education-card glass-card">
-              <div className="edu-icon">
-                <FaGraduationCap />
-              </div>
-              <div className="edu-details">
-                <h3>{personalDetails.education.institution}</h3>
-                <p className="edu-degree">{personalDetails.education.degree}</p>
-                <div className="edu-meta">
-                  <span>Current CGPA: <strong>{personalDetails.education.cgpa}</strong></span>
-                  <span className="edu-status">• {personalDetails.education.status}</span>
+            <p className="about-body">
+              Across two software engineering and MLOps internships and multiple hackathon builds, I combine algorithmic problem-solving with Spring Boot microservices, RAG pipelines, and containerized AWS deployments.
+            </p>
+
+            <div className="about-pillars-editorial">
+              {focusPillars.map((pillar) => (
+                <div key={pillar.index} className="editorial-pillar-col">
+                  <span className="pillar-num">{pillar.index}</span>
+                  <h3 className="pillar-heading">{pillar.title}</h3>
+                  <p className="pillar-copy">{pillar.detail}</p>
                 </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Engineering Narrative & Core Focus */}
-          <motion.div
-            className="about-right"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="about-narrative glass-card">
-              <h3 className="narrative-heading">
-                Engineering Practical, Scalable, & Intelligent Systems
-              </h3>
-              <p className="narrative-p">
-                I am a Computer Science & Engineering (Artificial Intelligence & Machine Learning) student with a strong foundation in <strong>Java backend development</strong>, <strong>full-stack web engineering</strong>, and <strong>machine learning pipelines</strong>.
-              </p>
-              <p className="narrative-p">
-                My engineering approach combines rigorous algorithmic problem-solving with modern system design principles. Whether architecting REST APIs with Spring Boot, training predictive ML models, or containerizing microservices for cloud deployment on AWS, I focus on building reliable products that solve real-world problems.
-              </p>
-
-              {/* Core Pillars */}
-              <div className="about-pillars">
-                <div className="pillar-item">
-                  <div className="pillar-icon">
-                    <FaServer />
-                  </div>
-                  <div>
-                    <h4>Backend & Systems</h4>
-                    <p>Object-Oriented Design, Java, Spring Boot, Microservices, and REST APIs.</p>
-                  </div>
-                </div>
-
-                <div className="pillar-item">
-                  <div className="pillar-icon">
-                    <FaBrain />
-                  </div>
-                  <div>
-                    <h4>AI & Machine Learning</h4>
-                    <p>Predictive modeling, Scikit-learn, NLP, Transformers, RAG, and MLOps pipelines.</p>
-                  </div>
-                </div>
-
-                <div className="pillar-item">
-                  <div className="pillar-icon">
-                    <FaCodeBranch />
-                  </div>
-                  <div>
-                    <h4>Problem Solving & Cloud</h4>
-                    <p>Algorithmic practice across 1900+ platform problems and cloud automation.</p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </motion.div>
         </div>
-
       </div>
     </section>
   );

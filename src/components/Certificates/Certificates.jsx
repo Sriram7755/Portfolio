@@ -1,59 +1,70 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaCertificate, FaExternalLinkAlt, FaAward } from 'react-icons/fa';
+import { FaArrowUp } from 'react-icons/fa';
 import { certificationsData } from '../../data/portfolioData';
+import { SectionHeader } from '../ui/MotionPrimitives';
 import './Certificates.css';
 
 const Certificates = () => {
+  const featuredCerts = certificationsData.filter((c) => !c.link);
+  const verifiedLinks = certificationsData.filter((c) => Boolean(c.link));
+
   return (
-    <section id="certifications" className="certifications-section">
+    <section id="certifications" className="certifications-section section-divider">
       <div className="section-container">
-        
-        {/* Header */}
-        <div className="section-header">
-          <span className="section-tag">07 // Verified Learning</span>
-          <h2 className="section-title">Certifications & Specializations</h2>
-          <p className="section-subtitle">
-            Industry accreditations in AI, Java, Python, and Software Development.
-          </p>
-        </div>
+        <SectionHeader
+          tag="Certifications"
+          title="Certifications & Accreditations"
+        />
 
-        {/* Certifications Grid */}
-        <div className="certifications-grid">
-          {certificationsData.map((cert, idx) => (
-            <motion.div
-              key={cert.title}
-              className="cert-card glass-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-            >
-              <div className="cert-card-header">
-                <div className="cert-badge-icon">
-                  <FaCertificate />
+        <div className="certs-asymmetric-wrap">
+          {/* Primary Specializations Column */}
+          <div className="certs-featured-grid">
+            {featuredCerts.map((cert, idx) => (
+              <motion.article
+                key={cert.title}
+                className="cert-editorial-item glass-subtle"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.36, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="cert-meta-line">
+                  <span className="cert-issuer-tag">{cert.issuer}</span>
+                  <span className="cert-year-text">{cert.year}</span>
                 </div>
-                <span className="cert-year">{cert.year}</span>
-              </div>
+                <h3 className="cert-item-title">{cert.title}</h3>
+                {cert.badge && <span className="cert-badge-note">{cert.badge}</span>}
+              </motion.article>
+            ))}
+          </div>
 
-              <h3 className="cert-title">{cert.title}</h3>
-              <p className="cert-issuer">{cert.issuer}</p>
-
-              {cert.link && (
-                <a
+          {/* Verified Credentials Directory */}
+          <div className="certs-directory">
+            <h3 className="directory-heading">Verified Training Credentials</h3>
+            <div className="directory-list">
+              {verifiedLinks.map((cert, idx) => (
+                <motion.a
+                  key={cert.title}
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cert-verify-link"
+                  className="directory-row"
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.32, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <span>Verify Credential</span>
-                  <FaExternalLinkAlt />
-                </a>
-              )}
-            </motion.div>
-          ))}
+                  <span className="directory-title">{cert.title}</span>
+                  <span className="directory-action">
+                    <span>Verify</span>
+                    <FaArrowUp className="diagonal-arrow" aria-hidden="true" />
+                  </span>
+                </motion.a>
+              ))}
+            </div>
+          </div>
         </div>
-
       </div>
     </section>
   );

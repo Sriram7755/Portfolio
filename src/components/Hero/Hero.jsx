@@ -1,191 +1,222 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaCode, FaGraduationCap, FaFileDownload, FaArrowRight } from 'react-icons/fa';
-import { SiLeetcode, SiGeeksforgeeks } from 'react-icons/si';
+import React, { useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { FaArrowRight, FaArrowUp, FaArrowDown, FaFileDownload } from 'react-icons/fa';
 import { personalDetails } from '../../data/portfolioData';
-import profile_img from '../../assets/profile1.jpg';
+import profile_img from '../../assets/profile-portrait.jpg';
 import './Hero.css';
 
-const techBadges = ['Java', 'Spring Boot', 'React', 'Python', 'Machine Learning', 'AWS'];
-
-const systemNodes = [
-  { id: 'react', label: 'React.js Frontend', color: '#06b6d4', x: -140, y: -60 },
-  { id: 'api', label: 'REST APIs', color: '#3b82f6', x: 0, y: -100 },
-  { id: 'springboot', label: 'Spring Boot Microservices', color: '#10b981', x: 140, y: -60 },
-  { id: 'db', label: 'MySQL / MongoDB', color: '#8b5cf6', x: 120, y: 70 },
-  { id: 'aiml', label: 'AI & ML Models (PyTorch/Scikit)', color: '#ec4899', x: -120, y: 70 },
-  { id: 'aws', label: 'AWS Cloud Infrastructure', color: '#f59e0b', x: 0, y: 120 },
+const socialLinks = [
+  { label: 'GitHub', href: personalDetails.socials.github },
+  { label: 'LinkedIn', href: personalDetails.socials.linkedin },
+  { label: 'LeetCode', href: personalDetails.socials.leetcode },
+  { label: 'GeeksforGeeks', href: personalDetails.socials.gfg },
 ];
 
+const heroMetadata = [
+  { label: 'FOCUS', value: 'Software Engineering' },
+  { label: 'SPECIALIZATION', value: 'AI & Machine Learning' },
+  { label: 'EDUCATION', value: 'B.E. CSE (AI & ML)' },
+];
+
+let hasHeroIntroPlayed = false;
+
 const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
+  const skipEntrance = shouldReduceMotion || hasHeroIntroPlayed;
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % personalDetails.primaryRoles.length);
-    }, 2800);
-    return () => clearInterval(interval);
+    hasHeroIntroPlayed = true;
   }, []);
+
+  const handleScrollExplore = (e) => {
+    const heroSection = e.currentTarget.closest('section');
+    const nextSection = heroSection?.nextElementSibling;
+    if (nextSection) {
+      e.preventDefault();
+      nextSection.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <section id="home" className="hero-section">
-      <div className="grid-bg"></div>
-      <div className="hero-container">
-        
-        {/* Left Column: Hero Text Content */}
+      <div className="hero-editorial-container">
+        {/* Top Editorial Information Strip */}
         <motion.div
-          className="hero-content"
-          initial={{ opacity: 0, y: 20 }}
+          className="hero-masthead-meta"
+          initial={skipEntrance ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.36, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Top Badge */}
-          <div className="hero-status-badge">
-            <span className="pulse-dot"></span>
-            <span>Software & AI Engineering Portfolio</span>
-          </div>
-
-          {/* Name & Titles */}
-          <h1 className="hero-name">
-            {personalDetails.name}
-          </h1>
-
-          <div className="hero-role-wrapper">
-            <span className="role-prefix">Specializing as</span>{' '}
-            <motion.span
-              key={roleIndex}
-              className="hero-role gradient-text"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4 }}
-            >
-              {personalDetails.primaryRoles[roleIndex]}
-            </motion.span>
-          </div>
-
-          {/* Headline */}
-          <h2 className="hero-headline">
-            {personalDetails.headline}
-          </h2>
-
-          {/* Supporting Bio */}
-          <p className="hero-bio">
-            {personalDetails.subheadline}
-          </p>
-
-          {/* Tech Badges Strip */}
-          <div className="hero-badges">
-            {techBadges.map((badge) => (
-              <span key={badge} className="tech-badge">
-                {badge}
-              </span>
-            ))}
-          </div>
-
-          {/* CTAs */}
-          <div className="hero-cta-group">
-            <a href="#projects" className="btn-primary">
-              <span>View Projects</span>
-              <FaArrowRight />
-            </a>
-            <a
-              href={personalDetails.resumeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <FaFileDownload />
-              <span>Download Resume</span>
-            </a>
-          </div>
-
-          {/* Secondary Links */}
-          <div className="hero-social-strip">
-            <span className="strip-label">Profiles:</span>
-            <a href={personalDetails.socials.github} target="_blank" rel="noopener noreferrer" title="GitHub">
-              <FaGithub /> GitHub
-            </a>
-            <a href={personalDetails.socials.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn">
-              <FaLinkedin /> LinkedIn
-            </a>
-            <a href={personalDetails.socials.leetcode} target="_blank" rel="noopener noreferrer" title="LeetCode">
-              <SiLeetcode /> LeetCode
-            </a>
-            <a href={personalDetails.socials.gfg} target="_blank" rel="noopener noreferrer" title="GeeksforGeeks">
-              <SiGeeksforgeeks /> GeeksforGeeks
-            </a>
-          </div>
+          <span>{personalDetails.education.institution}</span>
+          <span className="meta-sep" aria-hidden="true">/</span>
+          <span>Coimbatore, India</span>
+          <span className="meta-sep" aria-hidden="true">/</span>
+          <span className="meta-highlight">Open to Software Engineering / AI &amp; ML opportunities</span>
         </motion.div>
 
-        {/* Right Column: Engineering System Architecture Visualization */}
-        <motion.div
-          className="hero-visual-wrapper"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <div className="system-visual-card glass-card">
-            {/* Header info */}
-            <div className="visual-header">
-              <div className="window-dots">
-                <span className="dot dot-red"></span>
-                <span className="dot dot-yellow"></span>
-                <span className="dot dot-green"></span>
-              </div>
-              <div className="visual-title">system_architecture.diagram</div>
-              <div className="visual-status">ACTIVE</div>
-            </div>
+        {/* Step 3B: Heading & Professional Designation Reveal */}
+        <div className="hero-display-block">
+          <div className="hero-name-mask">
+            <motion.h1
+              className="hero-display-name"
+              initial={
+                skipEntrance
+                  ? false
+                  : { opacity: 0, clipPath: 'inset(0 0 100% 0)', y: 16 }
+              }
+              animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {personalDetails.name}
+            </motion.h1>
+          </div>
 
-            {/* Profile Avatar Overlay in Center */}
-            <div className="avatar-center-wrapper">
-              <img src={profile_img} alt="Sriram S" className="hero-avatar" />
-              <div className="avatar-pulse"></div>
-            </div>
+          <motion.p
+            className="hero-role-line"
+            initial={skipEntrance ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {personalDetails.primaryRoles.join('  —  ')}
+          </motion.p>
+        </div>
 
-            {/* Node Animation Canvas */}
-            <div className="nodes-canvas">
-              {systemNodes.map((node, index) => (
-                <motion.div
-                  key={node.id}
-                  className="system-node"
-                  style={{
-                    transform: `translate(${node.x}px, ${node.y}px)`,
-                    borderColor: node.color,
-                  }}
-                  animate={{
-                    y: [node.y, node.y - 6, node.y],
-                  }}
+        {/* Step 3C: Introduction, Portrait, CTAs & Staggered Social Links */}
+        <div className="hero-asymmetric-grid">
+          <div className="hero-narrative-col">
+            <motion.p
+              className="hero-editorial-headline"
+              initial={skipEntrance ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {personalDetails.headline}
+            </motion.p>
+
+            <motion.p
+              className="hero-editorial-sub"
+              initial={skipEntrance ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {personalDetails.subheadline}
+            </motion.p>
+
+            <motion.div
+              className="hero-cta-row"
+              initial={skipEntrance ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.34, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <a href="#projects" className="btn-primary hero-primary-cta">
+                <span>View Case Studies</span>
+                <FaArrowRight className="cta-arrow-icon" aria-hidden="true" />
+              </a>
+              <a
+                href={personalDetails.resumeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary hero-secondary-cta"
+              >
+                <FaFileDownload aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+            </motion.div>
+
+            <nav className="hero-editorial-links" aria-label="Developer Profiles">
+              {socialLinks.map((social, idx) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-profile-link"
+                  initial={skipEntrance ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 4 + index,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
+                    duration: 0.28,
+                    delay: 0.36 + idx * 0.035,
+                    ease: [0.16, 1, 0.3, 1],
                   }}
                 >
-                  <span className="node-indicator" style={{ backgroundColor: node.color }}></span>
-                  <span className="node-label">{node.label}</span>
-                </motion.div>
+                  <span>{social.label}</span>
+                  <FaArrowUp className="diagonal-arrow" aria-hidden="true" />
+                </motion.a>
               ))}
-
-              {/* Connecting Lines SVG Background */}
-              <svg className="connections-svg">
-                <line x1="50%" y1="50%" x2="20%" y2="25%" stroke="rgba(6, 182, 212, 0.3)" strokeDasharray="4 4" />
-                <line x1="50%" y1="50%" x2="50%" y2="15%" stroke="rgba(59, 130, 246, 0.3)" strokeDasharray="4 4" />
-                <line x1="50%" y1="50%" x2="80%" y2="25%" stroke="rgba(16, 185, 129, 0.3)" strokeDasharray="4 4" />
-                <line x1="50%" y1="50%" x2="75%" y2="75%" stroke="rgba(139, 92, 246, 0.3)" strokeDasharray="4 4" />
-                <line x1="50%" y1="50%" x2="25%" y2="75%" stroke="rgba(236, 72, 153, 0.3)" strokeDasharray="4 4" />
-                <line x1="50%" y1="50%" x2="50%" y2="85%" stroke="rgba(245, 158, 11, 0.3)" strokeDasharray="4 4" />
-              </svg>
-            </div>
-
-            {/* Terminal Footer */}
-            <div className="visual-footer">
-              <span className="prompt-symbol">&gt;</span>
-              <span className="typing-cmd">Executing: fullstack_ml_pipeline.deploy()</span>
-            </div>
+            </nav>
           </div>
-        </motion.div>
 
+          <motion.figure
+            className="hero-portrait-col"
+            initial={
+              skipEntrance
+                ? false
+                : { opacity: 0, clipPath: 'inset(10% 0% 0% 0%)' }
+            }
+            animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+            transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="hero-portrait-stage">
+              <div className="hero-portrait-frame">
+                <img
+                  src={profile_img}
+                  alt="Sriram S — Software Engineer and AI/ML Engineer"
+                  className="hero-portrait-img"
+                  loading="eager"
+                />
+              </div>
+              <figcaption className="hero-vertical-caption">
+                BASED IN COIMBATORE
+              </figcaption>
+            </div>
+          </motion.figure>
+        </div>
+
+        {/* Step 4: Final Settle — Minimal Information Strip & Scroll Explore */}
+        <div className="hero-bottom-band">
+          <motion.div
+            className="hero-info-strip"
+            initial={skipEntrance ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.34, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            aria-label="Engineering Summary"
+          >
+            {heroMetadata.map((item) => (
+              <div key={item.label} className="info-strip-cell">
+                <span className="info-strip-label">{item.label}</span>
+                <span className="info-strip-value">{item.value}</span>
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.div
+            className="hero-scroll-row"
+            initial={skipEntrance ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <a
+              href="#about"
+              onClick={handleScrollExplore}
+              className="scroll-explore-link"
+            >
+              <span className="scroll-indicator-line" aria-hidden="true" />
+              <span className="scroll-indicator-text">SCROLL TO EXPLORE</span>
+              <motion.span
+                className="scroll-indicator-arrow"
+                aria-hidden="true"
+                animate={shouldReduceMotion ? undefined : { y: [0, 4, 0] }}
+                transition={
+                  shouldReduceMotion
+                    ? undefined
+                    : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+                }
+              >
+                <FaArrowDown />
+              </motion.span>
+            </a>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

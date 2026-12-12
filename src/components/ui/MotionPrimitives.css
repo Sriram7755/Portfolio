@@ -1,0 +1,28 @@
+/* Top Scroll Progress Indicator */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1200;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0% 50%;
+  background: var(--gradient-progress);
+  box-shadow: 0 0 10px rgba(0, 214, 159, 0.35);
+}
+
+/* Text Reveal */
+.text-reveal-word-wrap {
+  display: inline-block;
+}
+
+.text-reveal-word {
+  display: inline-block;
+}
